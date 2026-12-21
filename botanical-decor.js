@@ -1,6 +1,6 @@
 /* =========================================================
    AABHA BOUTIQUE — APPLE MOTION, SEARCH-TO-TOP, CUSTOM SORT,
-   CHRISTMAS SNOW, EDITORIAL LAYOUT, VIP SUBSCRIBE & BOTANICAL DECOR (v10)
+   CHRISTMAS SNOW, EDITORIAL LAYOUT, VIP SUBSCRIBE & BOTANICAL DECOR (v10.1)
    ========================================================= */
 
 (function () {
@@ -24,7 +24,16 @@
 
     var css = [
       "html, body {",
-      "  overflow-x: hidden;",
+      "  overflow-x: clip;",
+      "  scrollbar-width: none;",
+      "  -ms-overflow-style: none;",
+      "}",
+      "",
+      "html::-webkit-scrollbar,",
+      "body::-webkit-scrollbar {",
+      "  display: none;",
+      "  width: 0;",
+      "  height: 0;",
       "}",
       "",
       "body {",
@@ -807,7 +816,6 @@
      2. APPLE-STYLE SCROLL REVEALS, PROGRESS BAR & DEPTH PARALLAX
      --------------------------------------------------------- */
   function setupAppleMotion() {
-    // 2a. Sleek 2.5px top scroll progress bar
     var progressBar = document.getElementById(PROGRESS_ID);
     if (!progressBar) {
       progressBar = document.createElement("div");
@@ -816,7 +824,6 @@
       document.body.appendChild(progressBar);
     }
 
-    // 2b. Scroll-triggered IntersectionObserver reveals
     var revealObserver = null;
     if (typeof IntersectionObserver !== "undefined") {
       revealObserver = new IntersectionObserver(
@@ -882,20 +889,17 @@
         }
       });
 
-      // Stagger category bubbles
       var bubbles = document.querySelectorAll(".category-bubble");
       for (var b = 0; b < bubbles.length; b++) {
         markReveal(bubbles[b], Math.min(b * 55, 320));
       }
 
-      // Stagger product cards cleanly (including Firebase-loaded cards)
       var productCards = document.querySelectorAll("#products-container > *");
       for (var p = 0; p < productCards.length; p++) {
         markReveal(productCards[p], (p % 4) * 65);
       }
     }
 
-    // 2c. Subtle 60fps Apple scroll-linked depth on hero banner & progress bar
     var scrollTicking = false;
     function onScrollFrame() {
       scrollTicking = false;
