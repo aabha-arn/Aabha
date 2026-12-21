@@ -21,7 +21,28 @@
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
 </head>
 
-<body>
+<body class="has-announcement">
+
+<!-- =========================================================
+     1. TOP ANNOUNCEMENT BAR
+     ========================================================= -->
+
+<div class="announcement-bar">
+  <div class="announcement-inner">
+    <div class="announcement-perks">
+      <span>Pan-India Shipping</span>
+      <span class="announcement-sep">|</span>
+      <span>7-Day Easy Returns</span>
+      <span class="announcement-sep">|</span>
+      <span>Quick WhatsApp Ordering</span>
+    </div>
+    <div class="announcement-links">
+      <a href="#" onclick="openWhatsApp('Check my order status'); return false;">Track Order</a>
+      <a href="#" onclick="openContactModal(); return false;">Contact Us</a>
+    </div>
+  </div>
+</div>
+
 
 <!-- =========================================================
      MENU BUTTON
@@ -53,9 +74,19 @@
 <nav
   class="sidebar"
   id="sidebar"
+  aria-label="Main navigation"
 >
 
   <div class="sidebar-header">
+
+    <button
+      type="button"
+      class="sidebar-close-btn"
+      id="sidebarCloseBtn"
+      aria-label="Close menu"
+    >
+      <i class="fa-solid fa-xmark"></i>
+    </button>
 
     <img
       src="aabha-logo.png"
@@ -65,120 +96,82 @@
 
   </div>
 
-
   <nav class="nav-links">
 
-    <a
-      href="index.html"
-      class="active"
-    >
+    <a href="index.html" class="active">
       <i class="fa-solid fa-house"></i>
       Home
     </a>
 
-
     <a href="favorites.html">
-
       <i class="fa-solid fa-heart"></i>
-
       My Favorites
-
     </a>
-
 
     <a
       href="#"
       onclick="openWhatsApp('Check my order status'); return false;"
     >
-
       <i class="fa-solid fa-truck"></i>
-
       My Orders
-
     </a>
 
-
     <div class="nav-divider"></div>
-
 
     <a
       href="https://www.instagram.com/aabha.arn/"
       target="_blank"
+      rel="noopener noreferrer"
     >
-
       <i class="fa-brands fa-instagram"></i>
-
       Instagram
-
     </a>
-
 
     <a
       href="https://www.facebook.com/people/Aabha-Arn/pfbid0mjNHLxncKUGoy4m1uNLGF4TtwvMrMF7YnWFbRVC83bAJndu3Tawff9qCworhri9Hl/?ref=FB_PL_BIDIRECTIONAL_ig_profile_ac"
       target="_blank"
+      rel="noopener noreferrer"
     >
-
       <i class="fa-brands fa-facebook"></i>
-
       Facebook
-
     </a>
-
 
     <a
       href="https://maps.app.goo.gl/bSPwxRDEsD1Vmw8Y8"
       target="_blank"
+      rel="noopener noreferrer"
     >
-
       <i class="fa-solid fa-location-dot"></i>
-
       Visit Store
-
     </a>
-
 
     <div class="nav-divider"></div>
 
-
     <!-- CONTACT US -->
-
     <a
       href="#"
       onclick="openContactModal(); return false;"
     >
-
       <i class="fa-solid fa-envelope"></i>
-
       Contact Us
-
     </a>
 
-
     <!-- PRIVACY POLICY -->
-
     <a
       href="#"
       onclick="openPolicyModal('privacy'); return false;"
     >
-
       <i class="fa-solid fa-shield-halved"></i>
-
       Privacy Policy
-
     </a>
 
-
     <!-- RETURN POLICY -->
-
     <a
       href="#"
       onclick="openPolicyModal('return'); return false;"
     >
-
       <i class="fa-solid fa-rotate-left"></i>
-
       Return Policy
-
     </a>
 
   </nav>
@@ -187,7 +180,7 @@
 
 
 <!-- =========================================================
-     HEADER ACTIONS
+     HEADER ACTIONS (WITH FAVORITES COUNT BADGE)
      ========================================================= -->
 
 <div class="header-actions">
@@ -205,7 +198,6 @@
 
   </div>
 
-
   <div class="auth-buttons">
 
     <button
@@ -213,9 +205,8 @@
       aria-label="Favorites"
       title="My Favorites"
     >
-
       <i class="fa-solid fa-heart"></i>
-
+      <span class="fav-count-badge" id="favCountBadge">0</span>
     </button>
 
   </div>
@@ -229,6 +220,8 @@
 
 <header class="site-header">
 
+  <h1 class="sr-only">Aabha Boutique — Women’s Clothing</h1>
+
   <img
     src="aabha-logo.png"
     alt="Aabha"
@@ -236,12 +229,12 @@
   >
 
   <p class="tagline">
-
     Where Tradition Meets Trends.
-
   </p>
 
 </header>
+
+
 <!-- =========================================================
      MAIN EVENT / PROMOTIONAL BANNER
      Firebase: banners/main
@@ -265,7 +258,6 @@
 </section>
 
 
-
 <!-- =========================================================
      LATEST PRODUCT SLIDER
      ========================================================= -->
@@ -279,11 +271,8 @@
       id="sliderPrev"
       aria-label="Previous product"
     >
-
       <i class="fa-solid fa-chevron-left"></i>
-
     </button>
-
 
     <div class="slider-window">
 
@@ -294,19 +283,15 @@
 
     </div>
 
-
     <button
       class="slider-arrow slider-next"
       id="sliderNext"
       aria-label="Next product"
     >
-
       <i class="fa-solid fa-chevron-right"></i>
-
     </button>
 
   </div>
-
 
   <div
     class="slider-dots"
@@ -317,10 +302,36 @@
 
 
 <!-- =========================================================
-     PRODUCTS
+     3. CIRCULAR PHOTO CATEGORY BUBBLES
      ========================================================= -->
 
-<div class="container">
+<section class="category-bubbles-section" id="categoryBubblesSection">
+  <div class="category-bubbles" id="categoryBubbles"></div>
+</section>
+
+
+<!-- =========================================================
+     PRODUCTS & SORT
+     ========================================================= -->
+
+<div class="container" id="catalogSection">
+
+  <div class="catalog-controls">
+
+    <span class="muted" id="catalogCount" style="font-size:13.5px; font-weight:500;"></span>
+
+    <select
+      id="sortSelect"
+      class="sort-select"
+      aria-label="Sort products"
+      onchange="setSort(this.value)"
+    >
+      <option value="newest">Sort: Newest First</option>
+      <option value="price-asc">Price: Low to High</option>
+      <option value="price-desc">Price: High to Low</option>
+    </select>
+
+  </div>
 
   <div
     class="products-grid"
@@ -328,6 +339,187 @@
   ></div>
 
 </div>
+
+
+<!-- =========================================================
+     4. TWO-COLUMN EDITORIAL FEATURE CARDS
+     ========================================================= -->
+
+<section class="editorial-collections" id="editorialCollections" style="display:none;">
+  <div class="editorial-grid" id="editorialGrid"></div>
+</section>
+
+
+<!-- =========================================================
+     5. LIVE "WHAT OUR CUSTOMERS SAY" REVIEW CAROUSEL
+     ========================================================= -->
+
+<section class="home-reviews-section" id="homeReviewsSection" style="display:none;">
+  <h2 class="home-section-title">What Our Customers Say</h2>
+  <p class="home-section-subtitle">Real feedback from Aabha shoppers</p>
+
+  <div class="home-reviews-wrap">
+    <button
+      type="button"
+      class="home-review-nav"
+      id="reviewsPrevBtn"
+      aria-label="Previous reviews"
+      onclick="prevHomeReviews()"
+    >
+      <i class="fa-solid fa-chevron-left"></i>
+    </button>
+
+    <div class="home-reviews-grid" id="homeReviewsGrid"></div>
+
+    <button
+      type="button"
+      class="home-review-nav"
+      id="reviewsNextBtn"
+      aria-label="Next reviews"
+      onclick="nextHomeReviews()"
+    >
+      <i class="fa-solid fa-chevron-right"></i>
+    </button>
+  </div>
+</section>
+
+
+<!-- =========================================================
+     6. "FOLLOW US @AABHA.ARN" INSTAGRAM LOOKBOOK STRIP
+     ========================================================= -->
+
+<section class="insta-section" id="instaSection" style="display:none;">
+  <h2 class="home-section-title">
+    Follow Us
+    <a
+      href="https://www.instagram.com/aabha.arn/"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="insta-handle-link"
+    >@aabha.arn</a>
+  </h2>
+  <p class="home-section-subtitle">Fresh drops, styling inspiration & behind-the-scenes</p>
+
+  <div class="insta-grid" id="instaGrid"></div>
+</section>
+
+
+<!-- =========================================================
+     7. "JOIN AABHA" VIP / NEWSLETTER STRIP
+     ========================================================= -->
+
+<section class="vip-section" id="vipSection">
+  <div class="vip-inner">
+    <div class="vip-copy">
+      <div class="vip-icon">
+        <i class="fa-regular fa-envelope"></i>
+      </div>
+      <div>
+        <h2>Join Aabha</h2>
+        <p>Get early access to new arrivals, festive edits, and exclusive boutique offers.</p>
+      </div>
+    </div>
+
+    <div class="vip-form-wrap">
+      <form class="vip-form" onsubmit="subscribeVip(event)">
+        <input
+          type="text"
+          id="vipContactInput"
+          placeholder="Enter your email or WhatsApp number"
+          aria-label="Email or WhatsApp number"
+          required
+        >
+        <button type="submit" id="vipSubmitBtn">Subscribe</button>
+      </form>
+      <div class="vip-meta">
+        <span id="vipStatus">No spam — only new drops & offers.</span>
+        <a
+          href="#"
+          onclick="openWhatsApp('Hi Aabha! Please add me to your New Arrivals VIP updates.'); return false;"
+        >Join on WhatsApp →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- =========================================================
+     SITE FOOTER
+     ========================================================= -->
+
+<footer class="site-footer">
+
+  <div class="site-footer-grid">
+
+    <div>
+      <div class="site-footer-brand">Aabha</div>
+      <p class="site-footer-tagline">
+        Where Tradition Meets Trends. Handpicked women’s ethnic and everyday wear.
+      </p>
+      <div class="site-footer-socials">
+        <a
+          href="https://www.instagram.com/aabha.arn/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Instagram"
+        >
+          <i class="fa-brands fa-instagram"></i>
+        </a>
+        <a
+          href="https://www.facebook.com/people/Aabha-Arn/pfbid0mjNHLxncKUGoy4m1uNLGF4TtwvMrMF7YnWFbRVC83bAJndu3Tawff9qCworhri9Hl/?ref=FB_PL_BIDIRECTIONAL_ig_profile_ac"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Facebook"
+        >
+          <i class="fa-brands fa-facebook-f"></i>
+        </a>
+        <a
+          href="https://wa.me/916238507436"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="WhatsApp"
+        >
+          <i class="fa-brands fa-whatsapp"></i>
+        </a>
+        <a
+          href="https://maps.app.goo.gl/bSPwxRDEsD1Vmw8Y8"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Visit Store"
+        >
+          <i class="fa-solid fa-location-dot"></i>
+        </a>
+      </div>
+    </div>
+
+    <div>
+      <h4>Quick Links</h4>
+      <ul class="site-footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="favorites.html">My Favorites</a></li>
+        <li><a href="#" onclick="openWhatsApp('Check my order status'); return false;">Track My Order</a></li>
+        <li><a href="https://maps.app.goo.gl/bSPwxRDEsD1Vmw8Y8" target="_blank" rel="noopener noreferrer">Visit Our Store</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h4>Customer Care</h4>
+      <ul class="site-footer-links">
+        <li><a href="#" onclick="openContactModal(); return false;">Contact Us</a></li>
+        <li><a href="#" onclick="openPolicyModal('return'); return false;">Return & Exchange Policy</a></li>
+        <li><a href="#" onclick="openPolicyModal('privacy'); return false;">Privacy Policy</a></li>
+        <li><a href="tel:+916238507436">+91 62385 07436</a></li>
+        <li><a href="mailto:aabha3210@gmail.com">aabha3210@gmail.com</a></li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="site-footer-bottom">
+    © 2026 Aabha Boutique. All rights reserved.
+  </div>
+
+</footer>
 
 
 <!-- =========================================================
@@ -345,7 +537,6 @@
     onclick="closeContactModal()"
   ></div>
 
-
   <div
     class="policy-modal-card contact-modal-card"
     role="dialog"
@@ -358,139 +549,87 @@
       onclick="closeContactModal()"
       aria-label="Close"
     >
-
       <i class="fa-solid fa-xmark"></i>
-
     </button>
 
-
     <div class="policy-modal-icon">
-
       <i class="fa-solid fa-headset"></i>
-
     </div>
 
-
     <h2 id="contactModalTitle">
-
       Contact Aabha
-
     </h2>
 
-
     <p class="contact-intro">
-
       We're happy to help you with your orders,
       products, sizes, availability and anything
       else you need.
-
     </p>
 
-
     <!-- MOBILE -->
-
     <a
       href="tel:+916238507436"
       class="contact-detail"
     >
-
       <span class="contact-detail-icon">
-
         <i class="fa-solid fa-phone"></i>
-
       </span>
-
-
       <span class="contact-detail-text">
-
         <small>Mobile</small>
-
-        <strong>
-          +91 62385 07436
-        </strong>
-
+        <strong>+91 62385 07436</strong>
       </span>
-
     </a>
 
-
     <!-- EMAIL -->
-
     <a
       href="mailto:aabha3210@gmail.com"
       class="contact-detail"
     >
-
       <span class="contact-detail-icon">
-
         <i class="fa-solid fa-envelope"></i>
-
       </span>
-
-
       <span class="contact-detail-text">
-
         <small>Email</small>
-
-        <strong>
-          aabha3210@gmail.com
-        </strong>
-
+        <strong>aabha3210@gmail.com</strong>
       </span>
-
     </a>
 
-
     <!-- ACTION BUTTONS -->
-
     <div class="contact-actions">
 
       <a
         href="tel:+916238507436"
         class="contact-action call-action"
       >
-
         <i class="fa-solid fa-phone"></i>
-
         Call
-
       </a>
-
 
       <a
         href="https://wa.me/916238507436"
         target="_blank"
+        rel="noopener noreferrer"
         class="contact-action whatsapp-action"
       >
-
         <i class="fa-brands fa-whatsapp"></i>
-
         WhatsApp
-
       </a>
-
 
       <a
         href="mailto:aabha3210@gmail.com"
         class="contact-action email-action"
       >
-
         <i class="fa-solid fa-envelope"></i>
-
         Email
-
       </a>
 
     </div>
-
 
     <button
       class="policy-modal-ok"
       onclick="closeContactModal()"
     >
-
       Close
-
     </button>
 
   </div>
@@ -513,7 +652,6 @@
     onclick="closePolicyModal()"
   ></div>
 
-
   <div
     class="policy-modal-card"
     role="dialog"
@@ -526,43 +664,29 @@
       onclick="closePolicyModal()"
       aria-label="Close"
     >
-
       <i class="fa-solid fa-xmark"></i>
-
     </button>
 
-
     <div class="policy-modal-icon">
-
       <i
         id="policyModalIcon"
         class="fa-solid fa-shield-halved"
       ></i>
-
     </div>
 
-
     <h2 id="policyModalTitle">
-
       Privacy Policy
-
     </h2>
 
-
     <p id="policyModalText">
-
       We value your data security.
-
     </p>
-
 
     <button
       class="policy-modal-ok"
       onclick="closePolicyModal()"
     >
-
       Okay
-
     </button>
 
   </div>
@@ -577,24 +701,31 @@
    ========================================================= */
 
 const firebaseConfig = {
-
-  apiKey:
-    "AIzaSyAskFF6Xn-ZfYSxd5hUZkNG-7BIhAH9Lj4",
-
-  authDomain:
-    "aabha-e46fa.firebaseapp.com",
-
-  projectId:
-    "aabha-e46fa"
-
+  apiKey: "AIzaSyAskFF6Xn-ZfYSxd5hUZkNG-7BIhAH9Lj4",
+  authDomain: "aabha-e46fa.firebaseapp.com",
+  projectId: "aabha-e46fa"
 };
-
 
 firebase.initializeApp(firebaseConfig);
 
+const db = firebase.firestore();
 
-const db =
-  firebase.firestore();
+
+/* =========================================================
+   HELPERS (PRICE FORMATTER & HTML ESCAPE)
+   ========================================================= */
+
+function formatPrice(price) {
+  const num = Number(price);
+  if (Number.isNaN(num)) return price;
+  return num.toLocaleString("en-IN");
+}
+
+function escapeHtml(text) {
+  const div = document.createElement("div");
+  div.textContent = text || "";
+  return div.innerHTML;
+}
 
 
 /* =========================================================
@@ -602,78 +733,31 @@ const db =
    Firebase document: banners/main
    ========================================================= */
 
-const eventBannerSection =
-  document.getElementById(
-    "eventBannerSection"
-  );
-
-
-const eventBannerTrack =
-  document.getElementById(
-    "eventBannerTrack"
-  );
-
+const eventBannerSection = document.getElementById("eventBannerSection");
+const eventBannerTrack = document.getElementById("eventBannerTrack");
 
 function hideMainBanner() {
-
-  eventBannerSection.style.display =
-    "none";
-
-  eventBannerTrack.innerHTML =
-    "";
-
+  eventBannerSection.style.display = "none";
+  eventBannerTrack.innerHTML = "";
 }
 
-
-function renderMainBanner(
-  banner
-) {
-
-  if (
-    !banner ||
-    banner.active !== true ||
-    !banner.url
-  ) {
-
+function renderMainBanner(banner) {
+  if (!banner || banner.active !== true || !banner.url) {
     hideMainBanner();
-
     return;
-
   }
 
+  const type = String(banner.type || "image").toLowerCase();
 
-  const type =
-    String(
-      banner.type ||
-      "image"
-    ).toLowerCase();
-
-
-  if (
-    type !== "image" &&
-    type !== "video"
-  ) {
-
+  if (type !== "image" && type !== "video") {
     hideMainBanner();
-
     return;
-
   }
 
+  eventBannerTrack.innerHTML = "";
 
-  eventBannerTrack.innerHTML =
-    "";
-
-
-  const slide =
-    document.createElement(
-      "div"
-    );
-
-
-  slide.className =
-    "event-banner-slide";
-
+  const slide = document.createElement("div");
+  slide.className = "event-banner-slide";
 
   /*
    * The banner is intentionally NOT clickable.
@@ -682,9 +766,7 @@ function renderMainBanner(
    */
 
   if (type === "video") {
-
     slide.innerHTML = `
-
       <video
         src="${banner.url}"
         autoplay
@@ -693,33 +775,19 @@ function renderMainBanner(
         playsinline
         preload="metadata"
       ></video>
-
     `;
-
   } else {
-
     slide.innerHTML = `
-
       <img
         src="${banner.url}"
         alt="Aabha Event Banner"
       >
-
     `;
-
   }
 
-
-  eventBannerTrack.appendChild(
-    slide
-  );
-
-
-  eventBannerSection.style.display =
-    "block";
-
+  eventBannerTrack.appendChild(slide);
+  eventBannerSection.style.display = "block";
 }
-
 
 /*
  * Listen directly to banners/main.
@@ -731,30 +799,15 @@ db.collection("banners")
   .doc("main")
   .onSnapshot(
     snapshot => {
-
       if (!snapshot.exists) {
-
         hideMainBanner();
-
         return;
-
       }
-
-
-      renderMainBanner(
-        snapshot.data()
-      );
-
+      renderMainBanner(snapshot.data());
     },
     error => {
-
-      console.error(
-        "Error loading banners/main:",
-        error
-      );
-
+      console.error("Error loading banners/main:", error);
       hideMainBanner();
-
     }
   );
 
@@ -764,174 +817,284 @@ db.collection("banners")
    ========================================================= */
 
 let allProducts = [];
+let activeCategory = "all";
+let activeSort = "newest";
 
-
-const container =
-  document.getElementById(
-    "products-container"
-  );
+const container = document.getElementById("products-container");
 
 
 /* =========================================================
-   FAVORITES
+   FAVORITES & LIVE BADGE
    ========================================================= */
 
-const FAVORITES_KEY =
-  "aabhaFavorites";
-
+const FAVORITES_KEY = "aabhaFavorites";
 
 function getFavorites() {
-
-  return JSON.parse(
-    localStorage.getItem(
-      FAVORITES_KEY
-    ) || "[]"
-  );
-
+  return JSON.parse(localStorage.getItem(FAVORITES_KEY) || "[]");
 }
 
-
-function saveFavorites(
-  favorites
-) {
-
-  localStorage.setItem(
-    FAVORITES_KEY,
-    JSON.stringify(
-      favorites
-    )
-  );
-
+function saveFavorites(favorites) {
+  localStorage.setItem(FAVORITES_KEY, JSON.stringify(favorites));
+  updateFavoriteBadge();
 }
 
-
-function isFavorite(
-  id
-) {
-
-  const favorites =
-    getFavorites();
-
-
-  return favorites.some(
-    product =>
-      product.id === id
-  );
-
+function updateFavoriteBadge() {
+  const badge = document.getElementById("favCountBadge");
+  if (!badge) return;
+  badge.textContent = getFavorites().length;
 }
 
+function isFavorite(id) {
+  const favorites = getFavorites();
+  return favorites.some(product => product.id === id);
+}
 
-function toggleFavorite(
-  event,
-  product
-) {
-
+function toggleFavorite(event, product) {
   if (event) {
-
     event.stopPropagation();
-
   }
 
+  let favorites = getFavorites();
+  const existingIndex = favorites.findIndex(item => item.id === product.id);
 
-  let favorites =
-    getFavorites();
-
-
-  const existingIndex =
-    favorites.findIndex(
-      item =>
-        item.id === product.id
-    );
-
-
-  if (
-    existingIndex !== -1
-  ) {
-
-    favorites.splice(
-      existingIndex,
-      1
-    );
-
+  if (existingIndex !== -1) {
+    favorites.splice(existingIndex, 1);
   } else {
-
     favorites.push({
-
-      id:
-        product.id,
-
-      name:
-        product.name,
-
-      price:
-        product.price,
-
-      description:
-        product.description || "",
-
-      image:
-        product.images?.[0] ||
-        product.image ||
-        ""
-
+      id: product.id,
+      name: product.name,
+      price: product.price,
+      description: product.description || "",
+      image: product.images?.[0] || product.image || ""
     });
-
   }
 
+  saveFavorites(favorites);
+  renderProducts(getFilteredProducts());
+}
 
-  saveFavorites(
-    favorites
-  );
+function toggleFavoriteById(event, id) {
+  const product = allProducts.find(item => item.id === id);
+  if (product) {
+    toggleFavorite(event, product);
+  }
+}
+
+updateFavoriteBadge();
 
 
-  renderProducts(
-    getFilteredProducts()
-  );
+/* =========================================================
+   SEARCH, CATEGORY FILTER & SORT
+   ========================================================= */
 
+function matchesCategory(product, category) {
+  if (category === "all") return true;
+
+  const haystack = [
+    product.category || "",
+    product.name || "",
+    product.description || ""
+  ].join(" ").toLowerCase();
+
+  if (category === "churidar") {
+    return haystack.includes("churidar");
+  }
+  if (category === "salwar") {
+    return haystack.includes("salwar") || haystack.includes("3 piece") || haystack.includes("suit");
+  }
+  if (category === "cord") {
+    return haystack.includes("cord") || haystack.includes("co-ord");
+  }
+  if (category === "kurti") {
+    return haystack.includes("kurti") || haystack.includes("kurthi");
+  }
+
+  return haystack.includes(category);
+}
+
+function syncCategoryUI(category) {
+  document.querySelectorAll(".category-bubble").forEach(bubble => {
+    bubble.classList.toggle("active", bubble.dataset.category === category);
+  });
+}
+
+function setCategory(category, btn, shouldScroll) {
+  activeCategory = category;
+  syncCategoryUI(category);
+  renderProducts(getFilteredProducts());
+
+  if (shouldScroll) {
+    const catalog = document.getElementById("catalogSection");
+    if (catalog) {
+      catalog.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+}
+
+function setSort(sortValue) {
+  activeSort = sortValue;
+  renderProducts(getFilteredProducts());
+}
+
+function getFilteredProducts() {
+  const input = document.getElementById("searchInput");
+  const q = input.value.toLowerCase().trim();
+
+  let list = allProducts.filter(product => {
+    const inCategory = matchesCategory(product, activeCategory);
+    if (!inCategory) return false;
+    if (!q) return true;
+
+    const nameMatch = (product.name || "").toLowerCase().includes(q);
+    const descMatch = (product.description || "").toLowerCase().includes(q);
+    return nameMatch || descMatch;
+  });
+
+  if (activeSort === "price-asc") {
+    list = [...list].sort((a, b) => Number(a.price || 0) - Number(b.price || 0));
+  } else if (activeSort === "price-desc") {
+    list = [...list].sort((a, b) => Number(b.price || 0) - Number(a.price || 0));
+  }
+
+  return list;
+}
+
+function searchProducts() {
+  renderProducts(getFilteredProducts());
 }
 
 
 /* =========================================================
-   SEARCH
+   BUILD CIRCULAR CATEGORY BUBBLES
    ========================================================= */
 
-function getFilteredProducts() {
+function renderCategoryBubbles(products) {
+  const wrap = document.getElementById("categoryBubbles");
+  if (!wrap) return;
 
-  const input =
-    document.getElementById(
-      "searchInput"
-    );
+  const categories = [
+    { key: "all", label: "All Styles", icon: "fa-solid fa-sparkles" },
+    { key: "churidar", label: "Churidar", icon: "fa-solid fa-shirt" },
+    { key: "salwar", label: "Salwar Sets", icon: "fa-solid fa-vest" },
+    { key: "cord", label: "Co-ord Sets", icon: "fa-solid fa-layer-group" },
+    { key: "kurti", label: "Kurtis", icon: "fa-solid fa-tag" }
+  ];
 
+  wrap.innerHTML = categories
+    .map(cat => {
+      const matched =
+        cat.key === "all"
+          ? products.find(p => p.images?.[0] || p.image)
+          : products.find(
+              p => matchesCategory(p, cat.key) && (p.images?.[0] || p.image)
+            );
 
-  const q =
-    input.value
-      .toLowerCase()
-      .trim();
+      const imgUrl = matched ? matched.images?.[0] || matched.image : "";
 
+      const mediaHtml = imgUrl
+        ? `<img src="${imgUrl}" alt="${cat.label}" loading="lazy">`
+        : `<i class="${cat.icon}"></i>`;
 
-  if (!q) {
-
-    return allProducts;
-
-  }
-
-
-  return allProducts.filter(
-    product =>
-      product.name
-        .toLowerCase()
-        .includes(q)
-  );
-
+      return `
+        <button
+          type="button"
+          class="category-bubble ${activeCategory === cat.key ? "active" : ""}"
+          data-category="${cat.key}"
+          onclick="setCategory('${cat.key}', this, true)"
+        >
+          <span class="category-bubble-img">${mediaHtml}</span>
+          <span class="category-bubble-label">${cat.label}</span>
+        </button>
+      `;
+    })
+    .join("");
 }
 
 
-function searchProducts() {
+/* =========================================================
+   BUILD 2-COLUMN EDITORIAL FEATURE CARDS
+   ========================================================= */
 
-  renderProducts(
-    getFilteredProducts()
-  );
+function renderEditorialCards(products) {
+  const section = document.getElementById("editorialCollections");
+  const grid = document.getElementById("editorialGrid");
+  if (!section || !grid || products.length === 0) return;
 
+  const ethnicProduct =
+    products.find(p => (matchesCategory(p, "salwar") || matchesCategory(p, "churidar")) && (p.images?.[0] || p.image)) ||
+    products[0];
+
+  const casualProduct =
+    products.find(p => (matchesCategory(p, "cord") || matchesCategory(p, "kurti")) && (p.images?.[0] || p.image)) ||
+    products[1] ||
+    products[0];
+
+  const ethnicImg = ethnicProduct.images?.[0] || ethnicProduct.image || "";
+  const casualImg = casualProduct.images?.[0] || casualProduct.image || "";
+
+  grid.innerHTML = `
+    <div class="editorial-card" onclick="setCategory('salwar', null, true)">
+      ${ethnicImg ? `<img src="${ethnicImg}" alt="Festive & Ethnic Edit" loading="lazy">` : ""}
+      <div class="editorial-card-overlay">
+        <h3>Festive & Ethnic Edit</h3>
+        <p>Graceful salwar sets and handcrafted churidars for every occasion.</p>
+        <span class="editorial-card-cta">Shop Ethnic <i class="fa-solid fa-arrow-right"></i></span>
+      </div>
+    </div>
+
+    <div class="editorial-card" onclick="setCategory('cord', null, true)">
+      ${casualImg ? `<img src="${casualImg}" alt="Everyday Co-ords & Kurtis" loading="lazy">` : ""}
+      <div class="editorial-card-overlay">
+        <h3>Co-ords & Everyday Wear</h3>
+        <p>Effortless silhouettes designed for comfort and modern elegance.</p>
+        <span class="editorial-card-cta">Shop Co-ords <i class="fa-solid fa-arrow-right"></i></span>
+      </div>
+    </div>
+  `;
+
+  section.style.display = "block";
+}
+
+
+/* =========================================================
+   BUILD INSTAGRAM @AABHA.ARN LOOKBOOK STRIP
+   ========================================================= */
+
+function renderInstagramStrip(products) {
+  const section = document.getElementById("instaSection");
+  const grid = document.getElementById("instaGrid");
+  if (!section || !grid) return;
+
+  const images = products
+    .map(p => ({
+      url: p.images?.[0] || p.image,
+      name: p.name || "Aabha Boutique"
+    }))
+    .filter(item => item.url)
+    .slice(0, 6);
+
+  if (images.length === 0) return;
+
+  grid.innerHTML = images
+    .map(
+      item => `
+        <a
+          href="https://www.instagram.com/aabha.arn/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="insta-tile"
+          aria-label="View ${escapeHtml(item.name)} on Instagram"
+        >
+          <img src="${item.url}" alt="${escapeHtml(item.name)}" loading="lazy">
+          <span class="insta-overlay">
+            <i class="fa-brands fa-instagram"></i>
+          </span>
+        </a>
+      `
+    )
+    .join("");
+
+  section.style.display = "block";
 }
 
 
@@ -940,199 +1103,85 @@ function searchProducts() {
    ========================================================= */
 
 db.collection("products")
-  .orderBy(
-    "createdAt",
-    "desc"
-  )
+  .orderBy("createdAt", "desc")
   .get()
+  .then(snapshot => {
+    allProducts = snapshot.docs.map(doc => ({
+      id: doc.id,
+      ...doc.data()
+    }));
 
-  .then(
-    snapshot => {
-
-      allProducts =
-        snapshot.docs.map(
-          doc => ({
-
-            id:
-              doc.id,
-
-            ...doc.data()
-
-          })
-        );
-
-
-      renderProducts(
-        allProducts
-      );
-
-
-      createLatestSlider(
-        allProducts
-      );
-
-    }
-  )
-
-  .catch(
-    error => {
-
-      console.error(
-        "Error loading products:",
-        error
-      );
-
-
-      container.innerHTML = `
-
-        <p class="muted">
-
-          Unable to load products.
-
-        </p>
-
-      `;
-
-    }
-  );
+    renderProducts(getFilteredProducts());
+    createLatestSlider(allProducts);
+    renderCategoryBubbles(allProducts);
+    renderEditorialCards(allProducts);
+    renderInstagramStrip(allProducts);
+  })
+  .catch(error => {
+    console.error("Error loading products:", error);
+    container.innerHTML = `<p class="muted">Unable to load products.</p>`;
+  });
 
 
 /* =========================================================
    RENDER PRODUCTS
    ========================================================= */
 
-function renderProducts(
-  list
-) {
-
+function renderProducts(list) {
   container.innerHTML = "";
 
-
-  if (
-    list.length === 0
-  ) {
-
-    container.innerHTML =
-      "<p class='muted'>No products found</p>";
-
-    return;
-
+  const countEl = document.getElementById("catalogCount");
+  if (countEl) {
+    countEl.textContent =
+      list.length === 1 ? "1 product" : `${list.length} products`;
   }
 
+  if (list.length === 0) {
+    container.innerHTML = "<p class='muted' style='grid-column:1/-1; text-align:center; padding:40px 0;'>No products found</p>";
+    return;
+  }
 
-  list.forEach(
-    product => {
+  list.forEach(product => {
+    const imageUrl =
+      product.images?.[0] ||
+      product.image ||
+      "https://via.placeholder.com/300";
 
-      const imageUrl =
-        product.images?.[0] ||
-        product.image ||
-        "https://via.placeholder.com/300";
+    const favorite = isFavorite(product.id);
 
+    container.innerHTML += `
+      <article
+        class="product-card"
+        onclick="openProduct('${product.id}')"
+      >
+        <div class="product-image">
+          <img
+            src="${imageUrl}"
+            alt="${product.name}"
+            loading="lazy"
+          >
+          <button
+            class="favorite-btn product-favorite-btn ${favorite ? "active" : ""}"
+            onclick="toggleFavoriteById(event, '${product.id}')"
+            aria-label="Add to favorites"
+            title="${favorite ? "Remove from favorites" : "Add to favorites"}"
+          >
+            <i class="${favorite ? "fa-solid fa-heart" : "fa-regular fa-heart"}"></i>
+          </button>
+        </div>
 
-      const favorite =
-        isFavorite(
-          product.id
-        );
+        <div class="product-info">
+          <h3>${product.name}</h3>
+          <p class="desc">${product.description || ""}</p>
 
-
-      const productJson =
-        JSON.stringify(
-          product
-        )
-        .replace(
-          /"/g,
-          "&quot;"
-        );
-
-
-      container.innerHTML += `
-
-        <article
-          class="product-card"
-          onclick="openProduct('${product.id}')"
-        >
-
-          <div class="product-image">
-
-            <img
-              src="${imageUrl}"
-              alt="${product.name}"
-            >
-
-
-            <button
-              class="favorite-btn product-favorite-btn ${
-                favorite
-                  ? "active"
-                  : ""
-              }"
-              onclick="toggleFavorite(
-                event,
-                ${productJson}
-              )"
-              aria-label="Add to favorites"
-              title="${
-                favorite
-                  ? "Remove from favorites"
-                  : "Add to favorites"
-              }"
-            >
-
-              <i class="${
-                favorite
-                  ? "fa-solid fa-heart"
-                  : "fa-regular fa-heart"
-              }"></i>
-
-            </button>
-
+          <div class="card-footer">
+            <span class="price">₹${formatPrice(product.price)}</span>
+            <button class="primary-btn">View Details</button>
           </div>
-
-
-          <div class="product-info">
-
-            <h3>
-
-              ${product.name}
-
-            </h3>
-
-
-            <p class="desc">
-
-              ${product.description || ""}
-
-            </p>
-
-
-            <div class="card-footer">
-
-              <span class="price">
-
-                ₹${product.price}
-
-              </span>
-
-
-              <button
-                class="primary-btn"
-              >
-
-                View Details
-
-              </button>
-
-            </div>
-
-          </div>
-
-        </article>
-
-      `;
-
-    }
-  );
-
+        </div>
+      </article>
+    `;
+  });
 }
 
 
@@ -1140,14 +1189,143 @@ function renderProducts(
    OPEN PRODUCT
    ========================================================= */
 
-function openProduct(
-  id
-) {
+function openProduct(id) {
+  location.href = "product-details.html?id=" + id;
+}
 
-  location.href =
-    "product-details.html?id=" +
-    id;
 
+/* =========================================================
+   LIVE "WHAT OUR CUSTOMERS SAY" REVIEW CAROUSEL
+   ========================================================= */
+
+let homeReviews = [];
+let homeReviewIndex = 0;
+
+function getReviewsPerPage() {
+  return window.innerWidth <= 768 ? 1 : 3;
+}
+
+function renderHomeReviews() {
+  const section = document.getElementById("homeReviewsSection");
+  const grid = document.getElementById("homeReviewsGrid");
+  const prevBtn = document.getElementById("reviewsPrevBtn");
+  const nextBtn = document.getElementById("reviewsNextBtn");
+
+  if (!section || !grid || homeReviews.length === 0) return;
+
+  const perPage = getReviewsPerPage();
+  const visible = [];
+
+  for (let i = 0; i < Math.min(perPage, homeReviews.length); i++) {
+    visible.push(homeReviews[(homeReviewIndex + i) % homeReviews.length]);
+  }
+
+  grid.innerHTML = visible
+    .map(r => {
+      const rating = Math.min(5, Math.max(1, Number(r.rating) || 5));
+      const stars = "★".repeat(rating) + "☆".repeat(5 - rating);
+      const initial = (r.name || "A").trim().charAt(0).toUpperCase();
+
+      return `
+        <div class="home-review-card">
+          <div>
+            <div class="home-review-stars">${stars}</div>
+            <p class="home-review-quote">“${escapeHtml(r.comment)}”</p>
+          </div>
+          <div class="home-review-author">
+            <span class="home-review-avatar">${escapeHtml(initial)}</span>
+            <span>— ${escapeHtml(r.name || "Aabha Customer")}</span>
+          </div>
+        </div>
+      `;
+    })
+    .join("");
+
+  const showArrows = homeReviews.length > perPage;
+  if (prevBtn) prevBtn.style.display = showArrows ? "grid" : "none";
+  if (nextBtn) nextBtn.style.display = showArrows ? "grid" : "none";
+
+  section.style.display = "block";
+}
+
+function nextHomeReviews() {
+  if (homeReviews.length === 0) return;
+  homeReviewIndex = (homeReviewIndex + 1) % homeReviews.length;
+  renderHomeReviews();
+}
+
+function prevHomeReviews() {
+  if (homeReviews.length === 0) return;
+  homeReviewIndex = (homeReviewIndex - 1 + homeReviews.length) % homeReviews.length;
+  renderHomeReviews();
+}
+
+db.collection("reviews")
+  .get()
+  .then(snapshot => {
+    const list = [];
+    snapshot.forEach(doc => {
+      const data = doc.data();
+      if (Number(data.rating) >= 4 && data.comment && data.comment.trim() !== "") {
+        list.push(data);
+      }
+    });
+
+    list.sort((a, b) => {
+      const t1 = a.createdAt?.seconds || 0;
+      const t2 = b.createdAt?.seconds || 0;
+      return t2 - t1;
+    });
+
+    homeReviews = list.slice(0, 12);
+    renderHomeReviews();
+  })
+  .catch(err => {
+    console.error("Error loading homepage reviews:", err);
+  });
+
+window.addEventListener("resize", () => {
+  if (homeReviews.length > 0) {
+    renderHomeReviews();
+  }
+});
+
+
+/* =========================================================
+   JOIN AABHA VIP / SUBSCRIBER HANDLER
+   ========================================================= */
+
+function subscribeVip(event) {
+  event.preventDefault();
+
+  const input = document.getElementById("vipContactInput");
+  const status = document.getElementById("vipStatus");
+  const btn = document.getElementById("vipSubmitBtn");
+
+  const value = input.value.trim();
+  if (!value) return;
+
+  btn.disabled = true;
+  btn.textContent = "Saving...";
+
+  db.collection("subscribers")
+    .add({
+      contact: value,
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    })
+    .then(() => {
+      status.textContent = "Welcome to Aabha! You're on our early-access list.";
+      input.value = "";
+      btn.disabled = false;
+      btn.textContent = "Subscribed";
+    })
+    .catch(() => {
+      status.textContent = "Opening WhatsApp so we can add you right away...";
+      openWhatsApp(`Hi Aabha! Please add me to your New Arrivals VIP list. Contact: ${value}`);
+      input.value = "";
+      btn.disabled = false;
+      btn.textContent = "Subscribe";
+    });
 }
 
 
@@ -1155,400 +1333,143 @@ function openProduct(
    LATEST PRODUCT SLIDER
    ========================================================= */
 
-const sliderTrack =
-  document.getElementById(
-    "slider-track"
-  );
-
-
-const sliderDots =
-  document.getElementById(
-    "slider-dots"
-  );
-
-
-const sliderPrev =
-  document.getElementById(
-    "sliderPrev"
-  );
-
-
-const sliderNext =
-  document.getElementById(
-    "sliderNext"
-  );
-
+const sliderTrack = document.getElementById("slider-track");
+const sliderDots = document.getElementById("slider-dots");
+const sliderPrev = document.getElementById("sliderPrev");
+const sliderNext = document.getElementById("sliderNext");
 
 let sliderProducts = [];
-
-
 let currentSlide = 0;
-
-
 let sliderTimer;
 
+function createLatestSlider(products) {
+  sliderProducts = products
+    .filter(product => product.images?.[0] || product.image)
+    .slice(0, 5);
 
-/* =========================================================
-   CREATE SLIDER
-   ========================================================= */
-
-function createLatestSlider(
-  products
-) {
-
-  sliderProducts =
-    products
-      .filter(
-        product =>
-          product.images?.[0] ||
-          product.image
-      )
-      .slice(
-        0,
-        5
-      );
-
-
-  if (
-    sliderProducts.length === 0
-  ) {
-
-    document
-      .querySelector(
-        ".latest-slider-section"
-      )
-      .style.display =
-        "none";
-
+  if (sliderProducts.length === 0) {
+    document.querySelector(".latest-slider-section").style.display = "none";
     return;
-
   }
-
 
   sliderTrack.innerHTML = "";
-
-
   sliderDots.innerHTML = "";
 
+  sliderProducts.forEach((product, index) => {
+    const imageUrl = product.images?.[0] || product.image;
 
-  sliderProducts.forEach(
-    (
-      product,
-      index
-    ) => {
+    const slide = document.createElement("div");
+    slide.className = "latest-slide";
 
-      const imageUrl =
-        product.images?.[0] ||
-        product.image;
-
-
-      const slide =
-        document.createElement(
-          "div"
-        );
-
-
-      slide.className =
-        "latest-slide";
-
-
-      slide.innerHTML = `
-
-        <img
-          src="${imageUrl}"
-          alt="${product.name}"
-        >
-
-
-        <div class="latest-slide-overlay">
-
-          <div class="latest-slide-info">
-
-            <span class="latest-label">
-
-              NEW ARRIVAL
-
-            </span>
-
-
-            <h2>
-
-              ${product.name}
-
-            </h2>
-
-
-            <span class="latest-price">
-
-              ₹${product.price}
-
-            </span>
-
-          </div>
-
+    slide.innerHTML = `
+      <img
+        src="${imageUrl}"
+        alt="${product.name}"
+      >
+      <div class="latest-slide-overlay">
+        <div class="latest-slide-info">
+          <span class="latest-label">NEW ARRIVAL</span>
+          <h2>${product.name}</h2>
+          <span class="latest-price">₹${formatPrice(product.price)}</span>
         </div>
+      </div>
+    `;
 
-      `;
+    slide.addEventListener("click", () => {
+      openProduct(product.id);
+    });
 
+    sliderTrack.appendChild(slide);
 
-      slide.addEventListener(
-        "click",
-        () => {
+    const dot = document.createElement("button");
+    dot.className = "slider-dot";
+    dot.setAttribute("aria-label", `Go to slide ${index + 1}`);
 
-          openProduct(
-            product.id
-          );
+    dot.addEventListener("click", event => {
+      event.stopPropagation();
+      goToSlide(index);
+      restartSlider();
+    });
 
-        }
-      );
-
-
-      sliderTrack.appendChild(
-        slide
-      );
-
-
-      const dot =
-        document.createElement(
-          "button"
-        );
-
-
-      dot.className =
-        "slider-dot";
-
-
-      dot.addEventListener(
-        "click",
-        event => {
-
-          event.stopPropagation();
-
-
-          goToSlide(
-            index
-          );
-
-
-          restartSlider();
-
-        }
-      );
-
-
-      sliderDots.appendChild(
-        dot
-      );
-
-    }
-  );
-
+    sliderDots.appendChild(dot);
+  });
 
   updateSlider();
-
-
   startSlider();
-
 }
-
-
-/* =========================================================
-   UPDATE SLIDER
-   ========================================================= */
 
 function updateSlider() {
+  sliderTrack.style.transform = `translateX(-${currentSlide * 100}%)`;
 
-  sliderTrack.style.transform =
-    `translateX(-${currentSlide * 100}%)`;
-
-
-  const dots =
-    document.querySelectorAll(
-      ".slider-dot"
-    );
-
-
-  dots.forEach(
-    (
-      dot,
-      index
-    ) => {
-
-      dot.classList.toggle(
-        "active",
-        index === currentSlide
-      );
-
-    }
-  );
-
+  const dots = document.querySelectorAll(".slider-dot");
+  dots.forEach((dot, index) => {
+    dot.classList.toggle("active", index === currentSlide);
+  });
 }
-
 
 function nextSlide() {
-
-  if (
-    sliderProducts.length === 0
-  ) {
-
-    return;
-
-  }
-
-
-  currentSlide =
-    (
-      currentSlide + 1
-    ) %
-    sliderProducts.length;
-
-
+  if (sliderProducts.length === 0) return;
+  currentSlide = (currentSlide + 1) % sliderProducts.length;
   updateSlider();
-
 }
-
 
 function previousSlide() {
-
-  if (
-    sliderProducts.length === 0
-  ) {
-
-    return;
-
-  }
-
-
-  currentSlide =
-    (
-      currentSlide -
-      1 +
-      sliderProducts.length
-    ) %
-    sliderProducts.length;
-
-
+  if (sliderProducts.length === 0) return;
+  currentSlide = (currentSlide - 1 + sliderProducts.length) % sliderProducts.length;
   updateSlider();
-
 }
 
-
-function goToSlide(
-  index
-) {
-
-  currentSlide =
-    index;
-
-
+function goToSlide(index) {
+  currentSlide = index;
   updateSlider();
-
 }
-
 
 function startSlider() {
-
-  clearInterval(
-    sliderTimer
-  );
-
-
-  sliderTimer =
-    setInterval(
-      nextSlide,
-      4500
-    );
-
+  clearInterval(sliderTimer);
+  sliderTimer = setInterval(nextSlide, 4500);
 }
-
 
 function restartSlider() {
-
   startSlider();
-
 }
 
+sliderNext.addEventListener("click", event => {
+  event.stopPropagation();
+  nextSlide();
+  restartSlider();
+});
 
-sliderNext.addEventListener(
-  "click",
-  event => {
-
-    event.stopPropagation();
-
-
-    nextSlide();
-
-
-    restartSlider();
-
-  }
-);
-
-
-sliderPrev.addEventListener(
-  "click",
-  event => {
-
-    event.stopPropagation();
-
-
-    previousSlide();
-
-
-    restartSlider();
-
-  }
-);
+sliderPrev.addEventListener("click", event => {
+  event.stopPropagation();
+  previousSlide();
+  restartSlider();
+});
 
 
 /* =========================================================
    DRAWER
    ========================================================= */
 
-const menuBtn =
-  document.getElementById(
-    "menuBtn"
-  );
+const menuBtn = document.getElementById("menuBtn");
+const sidebar = document.getElementById("sidebar");
+const overlay = document.getElementById("overlay");
+const sidebarCloseBtn = document.getElementById("sidebarCloseBtn");
 
-
-const sidebar =
-  document.getElementById(
-    "sidebar"
-  );
-
-
-const overlay =
-  document.getElementById(
-    "overlay"
-  );
-
+function closeSidebar() {
+  sidebar.classList.remove("open");
+  overlay.classList.remove("show");
+}
 
 menuBtn.onclick = () => {
-
-  sidebar.classList.add(
-    "open"
-  );
-
-
-  overlay.classList.add(
-    "show"
-  );
-
+  sidebar.classList.add("open");
+  overlay.classList.add("show");
 };
 
+overlay.onclick = closeSidebar;
 
-overlay.onclick = () => {
-
-  sidebar.classList.remove(
-    "open"
-  );
-
-
-  overlay.classList.remove(
-    "show"
-  );
-
-};
+if (sidebarCloseBtn) {
+  sidebarCloseBtn.onclick = closeSidebar;
+}
 
 
 /* =========================================================
@@ -1556,66 +1477,19 @@ overlay.onclick = () => {
    ========================================================= */
 
 function openContactModal() {
+  const modal = document.getElementById("contactModal");
+  modal.classList.add("show");
+  modal.setAttribute("aria-hidden", "false");
+  document.body.classList.add("policy-modal-open");
 
-  const modal =
-    document.getElementById(
-      "contactModal"
-    );
-
-
-  modal.classList.add(
-    "show"
-  );
-
-
-  modal.setAttribute(
-    "aria-hidden",
-    "false"
-  );
-
-
-  document.body.classList.add(
-    "policy-modal-open"
-  );
-
-
-  /* Close sidebar when Contact Us is opened */
-
-  sidebar.classList.remove(
-    "open"
-  );
-
-
-  overlay.classList.remove(
-    "show"
-  );
-
+  closeSidebar();
 }
 
-
 function closeContactModal() {
-
-  const modal =
-    document.getElementById(
-      "contactModal"
-    );
-
-
-  modal.classList.remove(
-    "show"
-  );
-
-
-  modal.setAttribute(
-    "aria-hidden",
-    "true"
-  );
-
-
-  document.body.classList.remove(
-    "policy-modal-open"
-  );
-
+  const modal = document.getElementById("contactModal");
+  modal.classList.remove("show");
+  modal.setAttribute("aria-hidden", "true");
+  document.body.classList.remove("policy-modal-open");
 }
 
 
@@ -1623,116 +1497,36 @@ function closeContactModal() {
    PRIVACY / RETURN POLICY MODAL
    ========================================================= */
 
-function openPolicyModal(
-  type
-) {
+function openPolicyModal(type) {
+  const modal = document.getElementById("policyModal");
+  const title = document.getElementById("policyModalTitle");
+  const text = document.getElementById("policyModalText");
+  const icon = document.getElementById("policyModalIcon");
 
-  const modal =
-    document.getElementById(
-      "policyModal"
-    );
-
-
-  const title =
-    document.getElementById(
-      "policyModalTitle"
-    );
-
-
-  const text =
-    document.getElementById(
-      "policyModalText"
-    );
-
-
-  const icon =
-    document.getElementById(
-      "policyModalIcon"
-    );
-
-
-  if (
-    type === "privacy"
-  ) {
-
-    title.textContent =
-      "Privacy Policy";
-
-
-    text.textContent =
-      "We value your data security. Your information is used only to provide and improve your shopping experience.";
-
-
-    icon.className =
-      "fa-solid fa-shield-halved";
-
+  if (type === "privacy") {
+    title.textContent = "Privacy Policy";
+    text.innerHTML =
+      "We value your privacy and data security. Details you share when ordering via WhatsApp, phone, or email (such as your name, phone number, and delivery address) are used strictly to process, ship, and support your Aabha orders. We never sell or share your personal details with third parties.";
+    icon.className = "fa-solid fa-shield-halved";
   } else {
-
-    title.textContent =
-      "Return Policy";
-
-
-    text.textContent =
-      "We offer 7-day easy returns on all eligible items. Please contact us if you need help with a return.";
-
-
-    icon.className =
-      "fa-solid fa-rotate-left";
-
+    title.textContent = "Return & Exchange Policy";
+    text.innerHTML =
+      "We offer <strong>7-day easy returns and exchanges</strong> on unused, unwashed items with original tags intact. For damaged or incorrect items, please share a quick unboxing video on WhatsApp (<strong>+91 62385 07436</strong>) within 48 hours of delivery so we can resolve it promptly.";
+    icon.className = "fa-solid fa-rotate-left";
   }
 
+  modal.classList.add("show");
+  modal.setAttribute("aria-hidden", "false");
+  document.body.classList.add("policy-modal-open");
 
-  modal.classList.add(
-    "show"
-  );
-
-
-  modal.setAttribute(
-    "aria-hidden",
-    "false"
-  );
-
-
-  document.body.classList.add(
-    "policy-modal-open"
-  );
-
-
-  sidebar.classList.remove(
-    "open"
-  );
-
-
-  overlay.classList.remove(
-    "show"
-  );
-
+  closeSidebar();
 }
 
-
 function closePolicyModal() {
-
-  const modal =
-    document.getElementById(
-      "policyModal"
-    );
-
-
-  modal.classList.remove(
-    "show"
-  );
-
-
-  modal.setAttribute(
-    "aria-hidden",
-    "true"
-  );
-
-
-  document.body.classList.remove(
-    "policy-modal-open"
-  );
-
+  const modal = document.getElementById("policyModal");
+  modal.classList.remove("show");
+  modal.setAttribute("aria-hidden", "true");
+  document.body.classList.remove("policy-modal-open");
 }
 
 
@@ -1740,41 +1534,26 @@ function closePolicyModal() {
    ESC KEY
    ========================================================= */
 
-document.addEventListener(
-  "keydown",
-  event => {
-
-    if (
-      event.key === "Escape"
-    ) {
-
-      closeContactModal();
-
-      closePolicyModal();
-
-    }
-
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") {
+    closeSidebar();
+    closeContactModal();
+    closePolicyModal();
   }
-);
+});
 
 
 /* =========================================================
    WHATSAPP
    ========================================================= */
 
-function openWhatsApp(
-  msg
-) {
-
-  const phone =
-    "916238507436";
-
-
+function openWhatsApp(msg) {
+  const phone = "916238507436";
   window.open(
     `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`,
-    "_blank"
+    "_blank",
+    "noopener,noreferrer"
   );
-
 }
 
 </script>
@@ -1787,605 +1566,247 @@ function openWhatsApp(
 <style>
 
 .policy-modal {
-
   position: fixed;
-
   inset: 0;
-
   display: none;
-
   align-items: center;
-
   justify-content: center;
-
   padding: 20px;
-
   z-index: 9999;
-
 }
-
 
 .policy-modal.show {
-
   display: flex;
-
 }
-
 
 .policy-modal-backdrop {
-
   position: absolute;
-
   inset: 0;
-
-  background: rgba(
-    30,
-    30,
-    30,
-    0.45
-  );
-
+  background: rgba(30, 30, 30, 0.45);
   backdrop-filter: blur(5px);
-
   -webkit-backdrop-filter: blur(5px);
-
-  animation:
-    policyFadeIn
-    0.2s
-    ease;
-
+  animation: policyFadeIn 0.2s ease;
 }
-
 
 .policy-modal-card {
-
   position: relative;
-
   z-index: 1;
-
-  width: min(
-    430px,
-    100%
-  );
-
+  width: min(440px, 100%);
   background: #FFFFFF;
-
-  border:
-    1px solid #E4DED4;
-
+  border: 1px solid #E4DED4;
   border-radius: 24px;
-
-  padding:
-    30px
-    28px
-    26px;
-
+  padding: 30px 28px 26px;
   text-align: center;
-
-  box-shadow:
-    0
-    24px
-    70px
-    rgba(
-      45,
-      39,
-      30,
-      0.22
-    );
-
-  animation:
-    policyPopupIn
-    0.25s
-    ease;
-
+  box-shadow: 0 24px 70px rgba(45, 39, 30, 0.22);
+  animation: policyPopupIn 0.25s ease;
 }
-
 
 .policy-modal-close {
-
   position: absolute;
-
   top: 14px;
-
   right: 14px;
-
   width: 38px;
-
   height: 38px;
-
   border: none;
-
   border-radius: 50%;
-
   background: #F7F4EE;
-
   color: #2D2720;
-
   cursor: pointer;
-
   display: flex;
-
   align-items: center;
-
   justify-content: center;
-
   font-size: 17px;
-
-  transition:
-    all
-    0.2s
-    ease;
-
+  transition: all 0.2s ease;
 }
-
 
 .policy-modal-close:hover {
-
   background: var(--primary);
-
   color: #FFFFFF;
-
   transform: rotate(90deg);
-
 }
-
 
 .policy-modal-icon {
-
   width: 62px;
-
   height: 62px;
-
-  margin:
-    4px
-    auto
-    16px;
-
+  margin: 4px auto 16px;
   border-radius: 50%;
-
-  background:
-    rgba(
-      89,
-      173,
-      147,
-      0.12
-    );
-
+  background: rgba(89, 173, 147, 0.12);
   color: var(--primary);
-
   display: flex;
-
   align-items: center;
-
   justify-content: center;
-
   font-size: 25px;
-
 }
-
 
 .policy-modal-card h2 {
-
-  margin:
-    0
-    0
-    12px;
-
+  font-family: "Playfair Display", Georgia, serif;
+  margin: 0 0 12px;
   color: var(--text);
-
   font-size: 25px;
-
 }
-
 
 .policy-modal-card p {
-
-  margin:
-    0
-    auto
-    24px;
-
-  max-width: 340px;
-
+  margin: 0 auto 24px;
+  max-width: 360px;
   color: var(--muted);
-
-  font-size: 15px;
-
+  font-size: 14.5px;
   line-height: 1.7;
-
 }
-
 
 .policy-modal-ok {
-
   min-width: 130px;
-
-  padding:
-    12px
-    24px;
-
+  padding: 12px 24px;
   border: none;
-
   border-radius: 25px;
-
   background: var(--primary);
-
   color: #FFFFFF;
-
   font-family: inherit;
-
   font-size: 15px;
-
   font-weight: 700;
-
   cursor: pointer;
-
-  box-shadow:
-    0
-    8px
-    20px
-    rgba(
-      89,
-      173,
-      147,
-      0.20
-    );
-
-  transition:
-    all
-    0.2s
-    ease;
-
+  box-shadow: 0 8px 20px rgba(89, 173, 147, 0.20);
+  transition: all 0.2s ease;
 }
-
 
 .policy-modal-ok:hover {
-
-  transform:
-    translateY(-2px);
-
-  box-shadow:
-    0
-    10px
-    24px
-    rgba(
-      89,
-      173,
-      147,
-      0.28
-    );
-
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(89, 173, 147, 0.28);
 }
-
-
-/* =========================================================
-   CONTACT DETAILS
-   ========================================================= */
 
 .contact-intro {
-
   margin-bottom: 20px !important;
-
 }
-
 
 .contact-detail {
-
   display: flex;
-
   align-items: center;
-
   gap: 14px;
-
   text-decoration: none;
-
   text-align: left;
-
   padding: 13px;
-
   margin-bottom: 10px;
-
-  border:
-    1px solid #E9E3DA;
-
+  border: 1px solid #E9E3DA;
   border-radius: 15px;
-
   background: #FCFAF6;
-
   color: inherit;
-
-  transition:
-    all
-    0.2s
-    ease;
-
+  transition: all 0.2s ease;
 }
-
 
 .contact-detail:hover {
-
-  border-color:
-    var(--primary);
-
-  transform:
-    translateY(-1px);
-
+  border-color: var(--primary);
+  transform: translateY(-1px);
 }
-
 
 .contact-detail-icon {
-
   width: 42px;
-
   height: 42px;
-
   flex-shrink: 0;
-
   border-radius: 50%;
-
-  background:
-    rgba(
-      89,
-      173,
-      147,
-      0.12
-    );
-
+  background: rgba(89, 173, 147, 0.12);
   color: var(--primary);
-
   display: flex;
-
   align-items: center;
-
   justify-content: center;
-
 }
-
 
 .contact-detail-text {
-
   display: flex;
-
   flex-direction: column;
-
   gap: 3px;
-
 }
-
 
 .contact-detail-text small {
-
   color: var(--muted);
-
   font-size: 12px;
-
 }
-
 
 .contact-detail-text strong {
-
   color: var(--text);
-
   font-size: 14px;
-
   word-break: break-word;
-
 }
-
-
-/* =========================================================
-   CONTACT ACTION BUTTONS
-   ========================================================= */
 
 .contact-actions {
-
   display: grid;
-
-  grid-template-columns:
-    repeat(
-      3,
-      1fr
-    );
-
+  grid-template-columns: repeat(3, 1fr);
   gap: 8px;
-
-  margin:
-    18px
-    0
-    20px;
-
+  margin: 18px 0 20px;
 }
-
 
 .contact-action {
-
   display: flex;
-
   flex-direction: column;
-
   align-items: center;
-
   justify-content: center;
-
   gap: 6px;
-
   min-height: 64px;
-
   border-radius: 14px;
-
   text-decoration: none;
-
   font-size: 12px;
-
   font-weight: 700;
-
-  transition:
-    all
-    0.2s
-    ease;
-
+  transition: all 0.2s ease;
 }
-
 
 .contact-action i {
-
   font-size: 19px;
-
 }
-
 
 .contact-action:hover {
-
-  transform:
-    translateY(-2px);
-
+  transform: translateY(-2px);
 }
 
-
-.call-action {
-
-  background:
-    rgba(
-      89,
-      173,
-      147,
-      0.12
-    );
-
-  color: var(--primary);
-
-}
-
-
-.whatsapp-action {
-
-  background:
-    rgba(
-      89,
-      173,
-      147,
-      0.12
-    );
-
-  color: var(--primary);
-
-}
-
-
+.call-action,
+.whatsapp-action,
 .email-action {
-
-  background:
-    rgba(
-      89,
-      173,
-      147,
-      0.12
-    );
-
+  background: rgba(89, 173, 147, 0.12);
   color: var(--primary);
-
 }
-
 
 .policy-modal-open {
-
   overflow: hidden;
-
 }
-
 
 @keyframes policyFadeIn {
-
-  from {
-
-    opacity: 0;
-
-  }
-
-  to {
-
-    opacity: 1;
-
-  }
-
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
-
 
 @keyframes policyPopupIn {
-
   from {
-
     opacity: 0;
-
-    transform:
-      translateY(15px)
-      scale(0.96);
-
+    transform: translateY(15px) scale(0.96);
   }
-
   to {
-
     opacity: 1;
-
-    transform:
-      translateY(0)
-      scale(1);
-
+    transform: translateY(0) scale(1);
   }
-
 }
 
-
-@media (
-  max-width: 480px
-) {
-
+@media (max-width: 480px) {
   .policy-modal-card {
-
     border-radius: 20px;
-
-    padding:
-      28px
-      20px
-      22px;
-
+    padding: 28px 20px 22px;
   }
-
 
   .policy-modal-card h2 {
-
     font-size: 22px;
-
   }
-
 
   .policy-modal-card p {
-
     font-size: 14px;
-
   }
-
 
   .contact-detail-text strong {
-
     font-size: 13px;
-
   }
-
 
   .contact-actions {
-
     gap: 6px;
-
   }
-
 
   .contact-action {
-
     font-size: 11px;
-
   }
-
 }
 
 
@@ -2437,6 +1858,7 @@ function openWhatsApp(
 
 </style>
 
+<script src="botanical-decor.js" defer></script>
 
 </body>
 </html>
