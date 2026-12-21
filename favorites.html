@@ -2,31 +2,29 @@
 <html lang="en">
 
 <head>
-
   <meta charset="UTF-8">
-
   <meta
     name="viewport"
     content="width=device-width, initial-scale=1.0"
   >
-
   <title>My Favorites | Aabha</title>
 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
-    href="style.css"
   >
+
+  <link rel="stylesheet" href="style.css">
 
   <link
     href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
     rel="stylesheet"
   >
-
 </head>
 
-
 <body>
-
 
 <!-- ================= BACK BUTTON ================= -->
 
@@ -35,9 +33,7 @@
   onclick="location.href='index.html'"
   aria-label="Back"
 >
-
   <i class="fa-solid fa-arrow-left"></i>
-
 </button>
 
 
@@ -64,43 +60,119 @@
 
 <div class="container">
 
-
   <div class="favorites-header">
-
+    <span class="favorites-eyebrow">✦ Saved Curations ✦</span>
     <h1>
-
       <i class="fa-solid fa-heart"></i>
-
       My Favorites
-
     </h1>
-
     <p>
       Products you've saved for later.
     </p>
-
   </div>
 
+  <!-- Wishlist Action Bar (shown when favorites exist) -->
+  <div class="favorites-toolbar" id="favoritesToolbar" style="display:none;">
+    <span class="favorites-count-pill" id="favoritesCountPill">0 saved items</span>
+    <div class="favorites-toolbar-actions">
+      <button
+        type="button"
+        class="favorites-wa-btn"
+        onclick="enquireFavoritesOnWhatsApp()"
+      >
+        <i class="fa-brands fa-whatsapp"></i>
+        Enquire All on WhatsApp
+      </button>
+      <button
+        type="button"
+        class="favorites-clear-btn"
+        onclick="clearAllFavorites()"
+      >
+        Clear All
+      </button>
+    </div>
+  </div>
 
   <div
     class="products-grid"
     id="favorites-container"
   ></div>
 
-
 </div>
+
+
+<!-- ================= SITE FOOTER ================= -->
+
+<footer class="site-footer">
+
+  <div class="site-footer-grid">
+
+    <div>
+      <div class="site-footer-brand">Aabha</div>
+      <p class="site-footer-tagline">
+        Where Tradition Meets Trends. Handpicked women’s ethnic and everyday wear.
+      </p>
+      <div class="site-footer-socials">
+        <a href="https://www.instagram.com/aabha.arn/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+          <i class="fa-brands fa-instagram"></i>
+        </a>
+        <a href="https://www.facebook.com/people/Aabha-Arn/pfbid0mjNHLxncKUGoy4m1uNLGF4TtwvMrMF7YnWFbRVC83bAJndu3Tawff9qCworhri9Hl/?ref=FB_PL_BIDIRECTIONAL_ig_profile_ac" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+          <i class="fa-brands fa-facebook-f"></i>
+        </a>
+        <a href="https://wa.me/916238507436" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+          <i class="fa-brands fa-whatsapp"></i>
+        </a>
+        <a href="https://maps.app.goo.gl/bSPwxRDEsD1Vmw8Y8" target="_blank" rel="noopener noreferrer" aria-label="Visit Store">
+          <i class="fa-solid fa-location-dot"></i>
+        </a>
+      </div>
+    </div>
+
+    <div>
+      <h4>Quick Links</h4>
+      <ul class="site-footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="favorites.html">My Favorites</a></li>
+        <li><a href="https://wa.me/916238507436?text=Check%20my%20order%20status" target="_blank" rel="noopener noreferrer">Track My Order</a></li>
+        <li><a href="https://maps.app.goo.gl/bSPwxRDEsD1Vmw8Y8" target="_blank" rel="noopener noreferrer">Visit Our Store</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h4>Customer Care</h4>
+      <ul class="site-footer-links">
+        <li><a href="tel:+916238507436">+91 62385 07436</a></li>
+        <li><a href="mailto:aabha3210@gmail.com">aabha3210@gmail.com</a></li>
+        <li><a href="https://wa.me/916238507436" target="_blank" rel="noopener noreferrer">WhatsApp Support</a></li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="site-footer-bottom">
+    © 2026 Aabha Boutique. All rights reserved.
+  </div>
+
+</footer>
 
 
 <script>
 
-const FAVORITES_KEY =
-  "aabhaFavorites";
+const FAVORITES_KEY = "aabhaFavorites";
+const container = document.getElementById("favorites-container");
+const toolbar = document.getElementById("favoritesToolbar");
+const countPill = document.getElementById("favoritesCountPill");
 
 
-const container =
-  document.getElementById(
-    "favorites-container"
-  );
+/* =========================================================
+   PRICE FORMATTER (INDIAN NUMBERING)
+   ========================================================= */
+
+function formatPrice(price) {
+  const num = Number(price);
+  if (Number.isNaN(num)) return price;
+  return num.toLocaleString("en-IN");
+}
 
 
 /* =========================================================
@@ -108,13 +180,7 @@ const container =
    ========================================================= */
 
 function getFavorites() {
-
-  return JSON.parse(
-    localStorage.getItem(
-      FAVORITES_KEY
-    ) || "[]"
-  );
-
+  return JSON.parse(localStorage.getItem(FAVORITES_KEY) || "[]");
 }
 
 
@@ -122,35 +188,47 @@ function getFavorites() {
    REMOVE FAVORITE
    ========================================================= */
 
-function removeFavorite(
-  event,
-  id
-) {
-
+function removeFavorite(event, id) {
   event.stopPropagation();
 
+  let favorites = getFavorites();
+  favorites = favorites.filter(product => product.id !== id);
 
-  let favorites =
-    getFavorites();
-
-
-  favorites =
-    favorites.filter(
-      product =>
-        product.id !== id
-    );
-
-
-  localStorage.setItem(
-    FAVORITES_KEY,
-    JSON.stringify(
-      favorites
-    )
-  );
-
-
+  localStorage.setItem(FAVORITES_KEY, JSON.stringify(favorites));
   renderFavorites();
+}
 
+
+/* =========================================================
+   CLEAR ALL FAVORITES
+   ========================================================= */
+
+function clearAllFavorites() {
+  const favorites = getFavorites();
+  if (favorites.length === 0) return;
+
+  if (!confirm("Remove all saved pieces from your favorites?")) return;
+
+  localStorage.setItem(FAVORITES_KEY, "[]");
+  renderFavorites();
+}
+
+
+/* =========================================================
+   ENQUIRE ALL FAVORITES ON WHATSAPP
+   ========================================================= */
+
+function enquireFavoritesOnWhatsApp() {
+  const favorites = getFavorites();
+  if (favorites.length === 0) return;
+
+  let text = "Hi Aabha! I would like to enquire about my saved favorites:\n\n";
+  favorites.forEach((product, idx) => {
+    text += (idx + 1) + ". " + (product.name || "Boutique Piece") + " (₹" + formatPrice(product.price) + ")\n";
+  });
+  text += "\nPlease share size availability and ordering details.";
+
+  window.open("https://wa.me/916238507436?text=" + encodeURIComponent(text), "_blank");
 }
 
 
@@ -159,11 +237,7 @@ function removeFavorite(
    ========================================================= */
 
 function openProduct(id) {
-
-  location.href =
-    "product-details.html?id=" +
-    id;
-
+  location.href = "product-details.html?id=" + id;
 }
 
 
@@ -172,39 +246,19 @@ function openProduct(id) {
    ========================================================= */
 
 function renderFavorites() {
-
-  const favorites =
-    getFavorites();
-
-
+  const favorites = getFavorites();
   container.innerHTML = "";
 
-
-  if (
-    favorites.length === 0
-  ) {
+  if (favorites.length === 0) {
+    if (toolbar) toolbar.style.display = "none";
 
     container.innerHTML = `
-
-      <div
-        class="favorites-empty"
-        style="grid-column:1/-1;"
-      >
-
-        <i class="fa-regular fa-heart"></i>
-
-
-        <h2>
-          No Favorites Yet
-        </h2>
-
-
-        <p>
-          Tap the heart on any product
-          to save it here.
-        </p>
-
-
+      <div class="favorites-empty" style="grid-column:1/-1;">
+        <div class="favorites-empty-icon">
+          <i class="fa-regular fa-heart"></i>
+        </div>
+        <h2>No Favorites Yet</h2>
+        <p>Tap the heart on any product to save it here for quick access later.</p>
         <button
           class="primary-btn"
           style="max-width:220px;"
@@ -212,94 +266,53 @@ function renderFavorites() {
         >
           Explore Products
         </button>
-
       </div>
-
     `;
-
     return;
-
   }
 
+  if (toolbar) toolbar.style.display = "flex";
+  if (countPill) {
+    countPill.textContent = favorites.length + (favorites.length === 1 ? " saved piece" : " saved pieces");
+  }
 
-  favorites.forEach(
-    product => {
+  favorites.forEach(product => {
+    const imageUrl = product.image || "https://via.placeholder.com/300";
 
-      const imageUrl =
-        product.image ||
-        "https://via.placeholder.com/300";
+    container.innerHTML += `
+      <article
+        class="product-card favorite-card"
+        onclick="openProduct('${product.id}')"
+      >
+        <div class="product-image">
+          <img
+            src="${imageUrl}"
+            alt="${product.name}"
+            loading="lazy"
+          >
 
+          <button
+            class="favorite-remove-btn"
+            onclick="removeFavorite(event, '${product.id}')"
+            title="Remove from favorites"
+            aria-label="Remove from favorites"
+          >
+            <i class="fa-solid fa-heart"></i>
+          </button>
+        </div>
 
-      container.innerHTML += `
+        <div class="product-info">
+          <h3>${product.name}</h3>
+          <p class="desc">${product.description || ""}</p>
 
-        <article
-          class="product-card favorite-card"
-          onclick="openProduct('${product.id}')"
-        >
-
-
-          <div class="product-image">
-
-            <img
-              src="${imageUrl}"
-              alt="${product.name}"
-            >
-
-
-            <button
-              class="favorite-remove-btn"
-              onclick="
-                removeFavorite(
-                  event,
-                  '${product.id}'
-                )
-              "
-              title="Remove from favorites"
-            >
-
-              <i class="fa-solid fa-heart"></i>
-
-            </button>
-
+          <div class="card-footer">
+            <span class="price">₹${formatPrice(product.price)}</span>
+            <button class="primary-btn">View Details</button>
           </div>
-
-
-          <div class="product-info">
-
-            <h3>
-              ${product.name}
-            </h3>
-
-
-            <p class="desc">
-              ${product.description || ""}
-            </p>
-
-
-            <div class="card-footer">
-
-              <span class="price">
-                ₹${product.price}
-              </span>
-
-
-              <button
-                class="primary-btn"
-              >
-                View Details
-              </button>
-
-            </div>
-
-          </div>
-
-        </article>
-
-      `;
-
-    }
-  );
-
+        </div>
+      </article>
+    `;
+  });
 }
 
 
@@ -318,10 +331,24 @@ renderFavorites();
 
 <style>
 
+/* ================= PAGE POLISH ================= */
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.container {
+  flex: 1;
+}
+
 /* ================= FAVORITES TITLE HEART ================= */
 
 .favorites-header h1 i {
   color: #59AD93;
+  font-size: 26px;
 }
 
 
@@ -329,19 +356,110 @@ renderFavorites();
 
 .favorites-header {
   text-align: center;
-  margin-bottom: 30px;
+  margin: 8px auto 26px;
+  max-width: 560px;
 }
 
+.favorites-eyebrow {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #45927A;
+  margin-bottom: 8px;
+}
 
 .favorites-header h1 {
+  font-family: 'Playfair Display', Georgia, serif;
   color: var(--text);
-  font-size: 30px;
-  margin-bottom: 5px;
+  font-size: clamp(28px, 3.6vw, 36px);
+  font-weight: 600;
+  margin: 0 0 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
 }
-
 
 .favorites-header p {
   color: var(--muted);
+  font-size: 14.5px;
+  margin: 0;
+}
+
+
+/* ================= WISHLIST ACTION TOOLBAR ================= */
+
+.favorites-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0 auto 24px;
+  padding: 12px 18px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid #E8E2D8;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(37, 37, 37, 0.035);
+}
+
+.favorites-count-pill {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #252525;
+  background: #F7F4ED;
+  border: 1px solid #E8E2D8;
+  padding: 6px 14px;
+  border-radius: 999px;
+}
+
+.favorites-toolbar-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.favorites-wa-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: none;
+  background: #59AD93;
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 9px 18px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.favorites-wa-btn:hover {
+  background: #45927A;
+  transform: translateY(-1px);
+}
+
+.favorites-clear-btn {
+  border: 1px solid #E4DED4;
+  background: #FFFFFF;
+  color: #77736B;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 15px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.favorites-clear-btn:hover {
+  border-color: #D64545;
+  color: #C53939;
+  background: #FDF2F2;
 }
 
 
@@ -349,26 +467,45 @@ renderFavorites();
 
 .favorites-empty {
   text-align: center;
-  padding: 80px 20px;
+  padding: 64px 24px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid #E8E2D8;
+  border-radius: 24px;
+  max-width: 520px;
+  margin: 12px auto 32px;
+  box-shadow: 0 10px 30px rgba(37, 37, 37, 0.04);
 }
 
+.favorites-empty-icon {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: rgba(89, 173, 147, 0.12);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+}
 
 .favorites-empty i {
-  font-size: 50px;
+  font-size: 34px;
   color: var(--primary);
-  margin-bottom: 20px;
+  margin-bottom: 0;
 }
-
 
 .favorites-empty h2 {
+  font-family: 'Playfair Display', Georgia, serif;
   color: var(--text);
-  margin-bottom: 8px;
+  font-size: 26px;
+  margin: 0 0 8px;
 }
-
 
 .favorites-empty p {
   color: var(--muted);
-  margin-bottom: 25px;
+  font-size: 14.5px;
+  line-height: 1.55;
+  margin: 0 auto 24px;
+  max-width: 340px;
 }
 
 
@@ -376,6 +513,29 @@ renderFavorites();
 
 .favorite-card {
   position: relative;
+  border: 1px solid #EAE4DA;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.favorite-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 36px rgba(37, 37, 37, 0.08);
+}
+
+.favorite-card .product-image {
+  overflow: hidden;
+}
+
+.favorite-card .product-image img {
+  transition: transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.favorite-card:hover .product-image img {
+  transform: scale(1.045);
+}
+
+.favorite-card .product-info h3 {
+  font-family: 'Playfair Display', Georgia, serif;
 }
 
 
@@ -383,66 +543,59 @@ renderFavorites();
 
 .favorite-remove-btn {
   position: absolute;
-
   top: 12px;
   right: 12px;
-
   width: 38px;
   height: 38px;
-
   border-radius: 50%;
-
   border: none;
-
   background: rgba(255, 255, 255, 0.94);
-
   color: var(--primary);
-
   cursor: pointer;
-
   display: grid;
   place-items: center;
-
   z-index: 10;
-
-  box-shadow:
-    0 4px 15px rgba(0, 0, 0, 0.12);
-
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
   transition: 0.2s ease;
 }
 
-
 .favorite-remove-btn:hover {
-
   transform: scale(1.08);
-
   background: var(--primary);
-
   color: #FFFFFF;
-
 }
 
 
 /* ================= MOBILE ================= */
 
+@media (max-width: 600px) {
+  .favorites-toolbar {
+    justify-content: center;
+    text-align: center;
+    padding: 12px 14px;
+  }
+  .favorites-toolbar-actions {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
 @media (max-width: 480px) {
-
   .favorite-remove-btn {
-
     width: 34px;
     height: 34px;
-
     top: 8px;
     right: 8px;
-
     font-size: 15px;
-
   }
-
+  .favorites-empty {
+    padding: 46px 18px;
+  }
 }
 
 </style>
 
+<script src="botanical-decor.js" defer></script>
 
 </body>
 
