@@ -2,40 +2,17 @@
 <html lang="en">
 
 <head>
-
   <meta charset="UTF-8">
-
   <title>Product Details | Aabha</title>
-
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
-  >
-
-  <link
-    rel="stylesheet"
-    href="style.css"
-  >
-
-  <link
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
-    rel="stylesheet"
-  >
-
-  <link
-    href="https://fonts.googleapis.com/css2?family=Lobster+Two:ital,wght@0,400;0,700;1,400&display=swap"
-    rel="stylesheet"
-  >
-
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <link rel="stylesheet" href="style.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lobster+Two:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet">
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
-
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
-
 </head>
 
-
 <body>
-
 
 <!-- =====================================================
      BACK BUTTON
@@ -46,9 +23,7 @@
   onclick="goBack()"
   aria-label="Go back"
 >
-
   <i class="fa-solid fa-arrow-left"></i>
-
 </button>
 
 
@@ -57,7 +32,6 @@
      ===================================================== -->
 
 <header class="site-header">
-
   <img
     src="aabha-logo.png"
     alt="Aabha"
@@ -65,7 +39,6 @@
     onclick="location.href='index.html'"
     style="cursor:pointer"
   >
-
 </header>
 
 
@@ -73,25 +46,11 @@
      PRODUCT
      ===================================================== -->
 
-<div
-  class="container"
-  id="product-box"
->
-
-  <p
-    style="
-      text-align:center;
-      padding:100px;
-      color:var(--muted);
-    "
-  >
-
+<div class="container" id="product-box">
+  <p style="text-align:center; padding:100px; color:var(--muted);">
     <i class="fa-solid fa-circle-notch fa-spin"></i>
-
     Loading product details...
-
   </p>
-
 </div>
 
 
@@ -100,22 +59,14 @@
      ===================================================== -->
 
 <div class="container">
-
   <section class="review-section">
 
     <div class="review-header">
-
       <i class="fa-solid fa-star"></i>
-
-      <h2>
-        Customer Reviews
-      </h2>
-
+      <h2>Customer Reviews</h2>
     </div>
 
-
     <!-- REVIEW FORM -->
-
     <div class="review-form">
 
       <input
@@ -124,75 +75,25 @@
         placeholder="Your Name"
       >
 
-
       <!-- STAR RATING -->
-
       <div class="star-rating">
+        <input type="radio" name="stars" id="star5" value="5">
+        <label for="star5">★</label>
 
-        <input
-          type="radio"
-          name="stars"
-          id="star5"
-          value="5"
-        >
+        <input type="radio" name="stars" id="star4" value="4">
+        <label for="star4">★</label>
 
-        <label for="star5">
-          ★
-        </label>
+        <input type="radio" name="stars" id="star3" value="3">
+        <label for="star3">★</label>
 
+        <input type="radio" name="stars" id="star2" value="2">
+        <label for="star2">★</label>
 
-        <input
-          type="radio"
-          name="stars"
-          id="star4"
-          value="4"
-        >
-
-        <label for="star4">
-          ★
-        </label>
-
-
-        <input
-          type="radio"
-          name="stars"
-          id="star3"
-          value="3"
-        >
-
-        <label for="star3">
-          ★
-        </label>
-
-
-        <input
-          type="radio"
-          name="stars"
-          id="star2"
-          value="2"
-        >
-
-        <label for="star2">
-          ★
-        </label>
-
-
-        <input
-          type="radio"
-          name="stars"
-          id="star1"
-          value="1"
-        >
-
-        <label for="star1">
-          ★
-        </label>
-
+        <input type="radio" name="stars" id="star1" value="1">
+        <label for="star1">★</label>
       </div>
 
-
       <!-- REVIEW TEXT -->
-
       <textarea
         id="rev-text"
         placeholder="Share your feedback... (optional)"
@@ -209,22 +110,12 @@
         0 / 100 words
       </div>
 
-
       <!-- REVIEW IMAGE -->
-
       <div class="review-image-upload">
-
-        <label
-          for="reviewImage"
-          class="review-image-button"
-        >
-
+        <label for="reviewImage" class="review-image-button">
           <i class="fa-regular fa-image"></i>
-
           Add a Photo
-
         </label>
-
 
         <input
           type="file"
@@ -233,84 +124,118 @@
           onchange="handleReviewImage(event)"
         >
 
-
         <p class="review-image-hint">
-
           Add a photo of the product if you want.
-
         </p>
 
-
-        <div
-          id="reviewImagePreview"
-          class="review-image-preview"
-        ></div>
-
+        <div id="reviewImagePreview" class="review-image-preview"></div>
       </div>
 
-
       <!-- POST REVIEW -->
-
       <button
         class="primary-btn"
         onclick="submitReview()"
-        style="
-          max-width:220px;
-          margin-top:15px;
-        "
+        style="max-width:220px; margin-top:15px;"
       >
-
         Post Review
-
       </button>
 
     </div>
 
-
     <!-- REVIEWS DISPLAY -->
-
-    <div
-      id="reviews-display"
-      class="reviews-list"
-    >
-
-      <p
-        class="muted"
-        style="text-align:center;"
-      >
-
+    <div id="reviews-display" class="reviews-list">
+      <p class="muted" style="text-align:center;">
         Loading feedback...
-
       </p>
-
     </div>
 
   </section>
-
 </div>
+
+
+<!-- =====================================================
+     FOOTER
+     ===================================================== -->
+
+<footer class="site-footer pd-footer">
+  <div class="pd-footer-inner">
+
+    <div class="pd-footer-col pd-footer-brand">
+      <h3>Aabha</h3>
+      <p class="pd-footer-tagline">Where Tradition Meets Trends.</p>
+      <div class="pd-footer-socials">
+        <a href="https://www.instagram.com/aabha.arn/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+          <i class="fa-brands fa-instagram"></i>
+        </a>
+        <a href="https://www.facebook.com/people/Aabha-Arn/pfbid0mjNHLxncKUGoy4m1uNLGF4TtwvMrMF7YnWFbRVC83bAJndu3Tawff9qCworhri9Hl/?ref=FB_PL_BIDIRECTIONAL_ig_profile_ac" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+          <i class="fa-brands fa-facebook-f"></i>
+        </a>
+        <a href="https://wa.me/916238507436" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+          <i class="fa-brands fa-whatsapp"></i>
+        </a>
+      </div>
+    </div>
+
+    <div class="pd-footer-col">
+      <h4>Explore</h4>
+      <ul class="pd-footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="favorites.html">My Favorites</a></li>
+        <li><a href="https://www.instagram.com/aabha.arn/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+        <li><a href="https://maps.app.goo.gl/bSPwxRDEsD1Vmw8Y8" target="_blank" rel="noopener noreferrer">Visit Store</a></li>
+      </ul>
+    </div>
+
+    <div class="pd-footer-col">
+      <h4>Get in Touch</h4>
+      <ul class="pd-footer-contact">
+        <li>
+          <a href="https://wa.me/916238507436" target="_blank" rel="noopener noreferrer">
+            <i class="fa-brands fa-whatsapp"></i>
+            <span>+91 62385 07436</span>
+          </a>
+        </li>
+        <li>
+          <a href="mailto:aabha3210@gmail.com">
+            <i class="fa-regular fa-envelope"></i>
+            <span>aabha3210@gmail.com</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://maps.app.goo.gl/bSPwxRDEsD1Vmw8Y8" target="_blank" rel="noopener noreferrer">
+            <i class="fa-solid fa-location-dot"></i>
+            <span>Find Our Boutique</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="pd-footer-bottom">
+    <p>© Aabha Boutique. All rights reserved.</p>
+  </div>
+</footer>
 
 
 <script>
 
 /* =========================================================
-   BACK BUTTON
+   BACK BUTTON & HELPERS
    ========================================================= */
 
 function goBack() {
-
-  if (
-    window.history.length > 1
-  ) {
-
+  if (window.history.length > 1) {
     window.history.back();
-
   } else {
-
-    window.location.href =
-      "index.html";
-
+    window.location.href = "index.html";
   }
+}
 
+function formatPrice(price) {
+  const num = Number(price);
+  if (Number.isNaN(num)) return price || "";
+  return num.toLocaleString("en-IN");
 }
 
 
@@ -319,65 +244,28 @@ function goBack() {
    ========================================================= */
 
 const firebaseConfig = {
-
-  apiKey:
-    "AIzaSyAskFF6Xn-ZfYSxd5hUZkNG-7BIhAH9Lj4",
-
-  authDomain:
-    "aabha-e46fa.firebaseapp.com",
-
-  projectId:
-    "aabha-e46fa"
-
+  apiKey: "AIzaSyAskFF6Xn-ZfYSxd5hUZkNG-7BIhAH9Lj4",
+  authDomain: "aabha-e46fa.firebaseapp.com",
+  projectId: "aabha-e46fa"
 };
 
-
-firebase.initializeApp(
-  firebaseConfig
-);
-
-
-const db =
-  firebase.firestore();
+firebase.initializeApp(firebaseConfig);
+const db = firebase.firestore();
 
 
 /* =========================================================
-   PRODUCT
+   STATE
    ========================================================= */
 
-const urlParams =
-  new URLSearchParams(
-    window.location.search
-  );
-
-
-const productId =
-  urlParams.get("id");
-
+const urlParams = new URLSearchParams(window.location.search);
+const productId = urlParams.get("id");
 
 let currentProduct = null;
-
-
-/* =========================================================
-   SELECTED SIZE
-   ========================================================= */
-
+let productImages = [];
+let currentImageIndex = 0;
 let selectedSize = null;
-
-
-/* =========================================================
-   REVIEW IMAGE
-   ========================================================= */
-
 let reviewImageData = null;
-
-
-/* =========================================================
-   EDITING REVIEW
-   ========================================================= */
-
 let editingReviewId = null;
-
 let editingReviewExistingImage = null;
 
 
@@ -385,44 +273,22 @@ let editingReviewExistingImage = null;
    REVIEWER ID
    ========================================================= */
 
-const REVIEWER_ID_KEY =
-  "aabhaReviewerId";
-
+const REVIEWER_ID_KEY = "aabhaReviewerId";
 
 function getReviewerId() {
-
-  let reviewerId =
-    localStorage.getItem(
-      REVIEWER_ID_KEY
-    );
-
-
+  let reviewerId = localStorage.getItem(REVIEWER_ID_KEY);
   if (!reviewerId) {
-
     reviewerId =
       "reviewer_" +
       Date.now() +
       "_" +
-      Math.random()
-        .toString(36)
-        .substring(2, 15);
-
-
-    localStorage.setItem(
-      REVIEWER_ID_KEY,
-      reviewerId
-    );
-
+      Math.random().toString(36).substring(2, 15);
+    localStorage.setItem(REVIEWER_ID_KEY, reviewerId);
   }
-
-
   return reviewerId;
-
 }
 
-
-const reviewerId =
-  getReviewerId();
+const reviewerId = getReviewerId();
 
 
 /* =========================================================
@@ -434,20 +300,14 @@ const MAX_REVIEW_CHARACTERS = 600;
 const REVIEW_WARNING_WORDS = 80;
 
 function countReviewWords(text) {
-
   const cleaned = String(text || "").trim();
-
   if (!cleaned) return 0;
-
   return cleaned.split(/\s+/).filter(Boolean).length;
-
 }
 
 function updateReviewCommentCounter() {
-
   const textarea = document.getElementById("rev-text");
   const counter = document.getElementById("reviewCommentCounter");
-
   if (!textarea || !counter) return;
 
   const words = countReviewWords(textarea.value);
@@ -461,11 +321,9 @@ function updateReviewCommentCounter() {
   } else if (words >= REVIEW_WARNING_WORDS || characters >= 520) {
     counter.classList.add("warning");
   }
-
 }
 
 function validateReviewComment(text) {
-
   const value = String(text || "");
   const characters = value.length;
   const words = countReviewWords(value);
@@ -481,14 +339,12 @@ function validateReviewComment(text) {
   }
 
   const urlPattern = /(https?:\/\/|www\.|[a-z0-9-]+\.(?:com|in|net|org|co|shop|store|me)(?:\/|\b))/i;
-
   if (urlPattern.test(value)) {
     alert("Promotional links and URLs are not allowed in reviews.");
     return false;
   }
 
   const repeatedCharacterPattern = /(.)\1{4,}/u;
-
   if (repeatedCharacterPattern.test(value)) {
     alert("Please avoid excessive repeated characters in your review.");
     return false;
@@ -512,7 +368,6 @@ function validateReviewComment(text) {
   }
 
   return true;
-
 }
 
 
@@ -520,168 +375,54 @@ function validateReviewComment(text) {
    FAVORITES
    ========================================================= */
 
-const FAVORITES_KEY =
-  "aabhaFavorites";
-
+const FAVORITES_KEY = "aabhaFavorites";
 
 function getFavorites() {
-
-  return JSON.parse(
-    localStorage.getItem(
-      FAVORITES_KEY
-    ) || "[]"
-  );
-
+  return JSON.parse(localStorage.getItem(FAVORITES_KEY) || "[]");
 }
 
-
-function saveFavorites(
-  favorites
-) {
-
-  localStorage.setItem(
-    FAVORITES_KEY,
-    JSON.stringify(
-      favorites
-    )
-  );
-
+function saveFavorites(favorites) {
+  localStorage.setItem(FAVORITES_KEY, JSON.stringify(favorites));
 }
-
 
 function isFavorite() {
-
-  const favorites =
-    getFavorites();
-
-
-  return favorites.some(
-    product =>
-      product.id === productId
-  );
-
+  const favorites = getFavorites();
+  return favorites.some(product => product.id === productId);
 }
-
 
 function toggleFavorite() {
+  if (!currentProduct) return;
 
-  if (!currentProduct) {
+  let favorites = getFavorites();
+  const existingIndex = favorites.findIndex(product => product.id === productId);
 
-    return;
-
-  }
-
-
-  let favorites =
-    getFavorites();
-
-
-  const existingIndex =
-    favorites.findIndex(
-      product =>
-        product.id === productId
-    );
-
-
-  if (
-    existingIndex !== -1
-  ) {
-
-    favorites.splice(
-      existingIndex,
-      1
-    );
-
+  if (existingIndex !== -1) {
+    favorites.splice(existingIndex, 1);
   } else {
-
     favorites.push({
-
       id: productId,
-
-      name:
-        currentProduct.name,
-
-      price:
-        currentProduct.price,
-
-      description:
-        currentProduct.description || "",
-
-      image:
-        currentProduct.images?.[0] ||
-        currentProduct.image ||
-        ""
-
+      name: currentProduct.name,
+      price: currentProduct.price,
+      description: currentProduct.description || "",
+      image: productImages[0] || currentProduct.images?.[0] || currentProduct.image || ""
     });
-
   }
 
-
-  saveFavorites(
-    favorites
-  );
-
-
+  saveFavorites(favorites);
   updateFavoriteButton();
-
 }
 
-
-/* =========================================================
-   UPDATE FAVORITE BUTTON
-   ========================================================= */
-
 function updateFavoriteButton() {
+  const button = document.getElementById("detailsFavoriteBtn");
+  if (!button) return;
 
-  const button =
-    document.getElementById(
-      "detailsFavoriteBtn"
-    );
-
-
-  if (!button) {
-
-    return;
-
-  }
-
-
-  const favorite =
-    isFavorite();
-
-
-  if (favorite) {
-
-    button.classList.add(
-      "active"
-    );
-
-
-    button.innerHTML = `
-
-      <i class="fa-solid fa-heart"></i>
-
-      Remove from Favorites
-
-    `;
-
+  if (isFavorite()) {
+    button.classList.add("active");
+    button.innerHTML = `<i class="fa-solid fa-heart"></i> Remove from Favorites`;
   } else {
-
-    button.classList.remove(
-      "active"
-    );
-
-
-    button.innerHTML = `
-
-      <i class="fa-regular fa-heart"></i>
-
-      Add to Favorites
-
-    `;
-
+    button.classList.remove("active");
+    button.innerHTML = `<i class="fa-regular fa-heart"></i> Add to Favorites`;
   }
-
 }
 
 
@@ -690,257 +431,201 @@ function updateFavoriteButton() {
    ========================================================= */
 
 if (!productId) {
-
-  document.getElementById(
-    "product-box"
-  ).innerHTML = `
-
-    <p
-      style="
-        text-align:center;
-        padding:50px;
-      "
-    >
-
-      No product selected.
-
-    </p>
-
+  document.getElementById("product-box").innerHTML = `
+    <p style="text-align:center; padding:50px;">No product selected.</p>
   `;
-
 } else {
-
   loadProductData();
-
 }
 
-
-/* =========================================================
-   LOAD PRODUCT DATA
-   ========================================================= */
-
 function loadProductData() {
-
   db.collection("products")
     .doc(productId)
     .get()
-
     .then(doc => {
-
       if (!doc.exists) {
-
-        document.getElementById(
-          "product-box"
-        ).innerHTML = `
-
-          <p
-            style="
-              text-align:center;
-              padding:50px;
-            "
-          >
-
-            Product not found.
-
-          </p>
-
+        document.getElementById("product-box").innerHTML = `
+          <p style="text-align:center; padding:50px;">Product not found.</p>
         `;
-
         return;
-
       }
 
-
-      currentProduct =
-        doc.data();
-
+      currentProduct = doc.data();
+      if (currentProduct && currentProduct.name) {
+        document.title = `${currentProduct.name} | Aabha`;
+      }
 
       renderProduct();
-
       loadReviews();
-
     })
-
     .catch(err => {
-
-      console.error(
-        "Error loading product:",
-        err
-      );
-
-
-      document.getElementById(
-        "product-box"
-      ).innerText =
-        "Error loading details.";
-
+      console.error("Error loading product:", err);
+      document.getElementById("product-box").innerText = "Error loading details.";
     });
-
 }
 
 
 /* =========================================================
-   GET PRODUCT SIZES
+   PRODUCT SIZES
    ========================================================= */
 
 function getProductSizes() {
-
-  if (
-    Array.isArray(
-      currentProduct.sizes
-    )
-  ) {
-
+  if (Array.isArray(currentProduct.sizes)) {
     return currentProduct.sizes
-      .map(
-        size =>
-          String(size).trim()
-      )
-      .filter(
-        size =>
-          size !== ""
-      );
-
+      .map(size => String(size).trim())
+      .filter(size => size !== "");
   }
 
-
-  if (
-    typeof currentProduct.sizes ===
-    "string"
-  ) {
-
+  if (typeof currentProduct.sizes === "string") {
     return currentProduct.sizes
       .split(",")
-      .map(
-        size =>
-          size.trim()
-      )
-      .filter(
-        size =>
-          size !== ""
-      );
-
+      .map(size => size.trim())
+      .filter(size => size !== "");
   }
 
-
-  return [
-
-    "XXS",
-    "XS",
-    "S",
-    "M",
-    "L",
-    "XL",
-    "XXL",
-    "XXXL"
-
-  ];
-
+  return ["XXS", "XS", "S", "M", "L", "XL", "XXL", "XXXL"];
 }
-
-
-/* =========================================================
-   SELECT SIZE
-   ========================================================= */
 
 function selectSize(size) {
+  selectedSize = size;
 
-  selectedSize =
-    size;
+  document.querySelectorAll(".size-option").forEach(button => {
+    button.classList.toggle("selected", button.dataset.size === size);
+  });
 
-
-  document
-    .querySelectorAll(
-      ".size-option"
-    )
-    .forEach(
-      button => {
-
-        button.classList.toggle(
-          "selected",
-          button.dataset.size === size
-        );
-
-      }
-    );
-
-
-  const selectedText =
-    document.getElementById(
-      "selectedSizeText"
-    );
-
-
+  const selectedText = document.getElementById("selectedSizeText");
   if (selectedText) {
-
-    selectedText.textContent =
-      "Selected: " + size;
-
+    selectedText.textContent = "Selected: " + size;
   }
-
 }
 
-
-/* =========================================================
-   RENDER SIZE OPTIONS
-   ========================================================= */
-
 function renderSizeOptions() {
-
-  const sizes =
-    getProductSizes();
-
+  const sizes = getProductSizes();
 
   return `
-
     <div class="size-section">
-
       <div class="size-header">
-
-        <span class="size-title">
-          Select Size
-        </span>
-
-        <span
-          class="selected-size-text"
-          id="selectedSizeText"
-        >
-
-          Select a size
-
-        </span>
-
+        <span class="size-title">Select Size</span>
+        <span class="selected-size-text" id="selectedSizeText">Select a size</span>
       </div>
-
-
       <div class="size-options">
-
         ${sizes
           .map(
             size => `
-
               <button
                 type="button"
                 class="size-option"
                 data-size="${size}"
                 onclick="selectSize('${size}')"
               >
-
                 ${size}
-
               </button>
-
             `
           )
           .join("")}
-
       </div>
-
     </div>
-
   `;
-
 }
+
+
+/* =========================================================
+   MULTI-IMAGE GALLERY HELPERS
+   ========================================================= */
+
+function extractProductImages(product) {
+  const collected = [];
+
+  function pushUrl(item) {
+    if (!item) return;
+    if (typeof item === "string") {
+      item.split(/[\n,]+/).forEach(part => {
+        const clean = part.trim();
+        if (clean) collected.push(clean);
+      });
+    } else if (typeof item === "object") {
+      const candidate = item.url || item.src || item.image || "";
+      if (typeof candidate === "string" && candidate.trim()) {
+        collected.push(candidate.trim());
+      }
+    }
+  }
+
+  if (Array.isArray(product.images)) {
+    product.images.forEach(pushUrl);
+  } else if (typeof product.images === "string") {
+    pushUrl(product.images);
+  }
+
+  if (Array.isArray(product.photos)) {
+    product.photos.forEach(pushUrl);
+  }
+
+  ["image", "image1", "image2", "image3", "image4", "image5", "img", "photo"].forEach(key => {
+    if (product[key]) pushUrl(product[key]);
+  });
+
+  const unique = [...new Set(collected)].filter(url => url && url.trim() !== "");
+  return unique.length > 0 ? unique : ["https://via.placeholder.com/500"];
+}
+
+function selectProductImage(index) {
+  if (!productImages.length) return;
+
+  currentImageIndex = (index + productImages.length) % productImages.length;
+  const mainImg = document.getElementById("mainImg");
+  if (mainImg) {
+    mainImg.src = productImages[currentImageIndex];
+  }
+
+  document.querySelectorAll(".thumbs img").forEach((thumb, idx) => {
+    thumb.classList.toggle("active-thumb", idx === currentImageIndex);
+    if (idx === currentImageIndex && typeof thumb.scrollIntoView === "function") {
+      thumb.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "nearest" });
+    }
+  });
+
+  const counter = document.getElementById("galleryCounter");
+  if (counter) {
+    counter.textContent = `${currentImageIndex + 1} / ${productImages.length}`;
+  }
+}
+
+function stepProductImage(delta) {
+  selectProductImage(currentImageIndex + delta);
+}
+
+function openCurrentProductImage() {
+  if (productImages[currentImageIndex]) {
+    openReviewImage(productImages[currentImageIndex]);
+  }
+}
+
+function setupGallerySwipe() {
+  const stage = document.getElementById("mainImgStage");
+  if (!stage || productImages.length <= 1) return;
+
+  let touchStartX = 0;
+  stage.addEventListener("touchstart", e => {
+    touchStartX = e.changedTouches[0].screenX;
+  }, { passive: true });
+
+  stage.addEventListener("touchend", e => {
+    const diff = e.changedTouches[0].screenX - touchStartX;
+    if (Math.abs(diff) > 40) {
+      stepProductImage(diff < 0 ? 1 : -1);
+    }
+  }, { passive: true });
+}
+
+document.addEventListener("keydown", function (e) {
+  if (productImages.length <= 1) return;
+  const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : "";
+  if (tag === "input" || tag === "textarea") return;
+
+  if (e.key === "ArrowRight") stepProductImage(1);
+  if (e.key === "ArrowLeft") stepProductImage(-1);
+});
 
 
 /* =========================================================
@@ -948,180 +633,105 @@ function renderSizeOptions() {
    ========================================================= */
 
 function renderProduct() {
+  productImages = extractProductImages(currentProduct);
+  currentImageIndex = 0;
 
-  let rawImages = [];
+  const hasMultiple = productImages.length > 1;
 
+  const thumbsHtml = hasMultiple
+    ? `
+      <div class="thumbs" id="productThumbs">
+        ${productImages
+          .map(
+            (imgUrl, idx) => `
+              <img
+                src="${imgUrl}"
+                class="${idx === 0 ? "active-thumb" : ""}"
+                onclick="selectProductImage(${idx})"
+                alt="Product view ${idx + 1}"
+              >
+            `
+          )
+          .join("")}
+      </div>
+    `
+    : "";
 
-  if (
-    Array.isArray(
-      currentProduct.images
-    )
-  ) {
+  const galleryControlsHtml = hasMultiple
+    ? `
+      <button
+        type="button"
+        class="gallery-nav gallery-prev"
+        onclick="event.stopPropagation(); stepProductImage(-1)"
+        aria-label="Previous image"
+      >
+        <i class="fa-solid fa-chevron-left"></i>
+      </button>
+      <button
+        type="button"
+        class="gallery-nav gallery-next"
+        onclick="event.stopPropagation(); stepProductImage(1)"
+        aria-label="Next image"
+      >
+        <i class="fa-solid fa-chevron-right"></i>
+      </button>
+      <span class="gallery-counter" id="galleryCounter">1 / ${productImages.length}</span>
+    `
+    : "";
 
-    rawImages =
-      [
-        ...currentProduct.images
-      ];
+  const sizeOptionsHtml = renderSizeOptions();
 
-  }
-
-
-  if (
-    currentProduct.image
-  ) {
-
-    rawImages.push(
-      currentProduct.image
-    );
-
-  }
-
-
-  const uniqueImages =
-    [
-      ...new Set(
-        rawImages
-      )
-    ]
-    .filter(
-      url =>
-        url &&
-        url.trim() !== ""
-    );
-
-
-  const finalImages =
-    uniqueImages.length > 0
-      ? uniqueImages
-      : [
-          "https://via.placeholder.com/500"
-        ];
-
-
-  const thumbsHtml =
-    finalImages.length > 1
-
-      ? `
-
-        <div class="thumbs">
-
-          ${finalImages
-            .map(
-              imgUrl => `
-
-                <img
-                  src="${imgUrl}"
-                  onclick="
-                    document.getElementById(
-                      'mainImg'
-                    ).src='${imgUrl}'
-                  "
-                  alt="thumbnail"
-                >
-
-              `
-            )
-            .join("")}
-
-        </div>
-
-      `
-
-      : "";
-
-
-  const sizeOptionsHtml =
-    renderSizeOptions();
-
-
-  document.getElementById(
-    "product-box"
-  ).innerHTML = `
-
+  document.getElementById("product-box").innerHTML = `
     <div class="product-layout">
 
-
       <div class="image-section">
-
         ${thumbsHtml}
-
-
-        <img
-          id="mainImg"
-          src="${finalImages[0]}"
-          class="main-img"
-          alt="${currentProduct.name}"
-        >
-
+        <div class="main-img-stage" id="mainImgStage">
+          <img
+            id="mainImg"
+            src="${productImages[0]}"
+            class="main-img"
+            alt="${escapeHtml(currentProduct.name || "Product")}"
+            onclick="openCurrentProductImage()"
+            title="Click to zoom"
+          >
+          ${galleryControlsHtml}
+        </div>
       </div>
 
-
       <div class="details">
-
-        <h2>
-          ${currentProduct.name}
-        </h2>
-
+        <h2>${escapeHtml(currentProduct.name || "")}</h2>
 
         <p class="desc">
-
-          ${
-            currentProduct.description ||
-            "Sophisticated design crafted for style and comfort."
-          }
-
+          ${escapeHtml(currentProduct.description || "Sophisticated design crafted for style and comfort.")}
         </p>
 
-
-        <div class="price">
-
-          ₹${currentProduct.price}
-
-        </div>
-
+        <div class="price">₹${formatPrice(currentProduct.price)}</div>
 
         ${sizeOptionsHtml}
 
-
         <div class="actions">
-
-
-          <button
-            class="primary-btn"
-            onclick="buyNow()"
-          >
-
+          <button class="primary-btn" onclick="buyNow()">
             <i class="fa-brands fa-whatsapp"></i>
-
             Buy Now
-
           </button>
-
 
           <button
             id="detailsFavoriteBtn"
             class="primary-btn favorite-details-btn"
             onclick="toggleFavorite()"
           >
-
             <i class="fa-regular fa-heart"></i>
-
             Add to Favorites
-
           </button>
-
-
         </div>
-
       </div>
 
     </div>
-
   `;
 
-
   updateFavoriteButton();
-
+  setupGallerySwipe();
 }
 
 
@@ -1130,38 +740,20 @@ function renderProduct() {
    ========================================================= */
 
 function buyNow() {
-
   if (!selectedSize) {
-
-    alert(
-      "Please select a size first."
-    );
-
+    alert("Please select a size first.");
     return;
-
   }
 
-
   let message =
-
     `*Order Inquiry*
 Product: ${currentProduct.name}
-Price: ₹${currentProduct.price}
+Price: ₹${formatPrice(currentProduct.price)}
 Size: ${selectedSize}
 Link: ${window.location.href}`;
 
-
-  const msg =
-    encodeURIComponent(
-      message
-    );
-
-
-  window.open(
-    `https://wa.me/916238507436?text=${msg}`,
-    "_blank"
-  );
-
+  const msg = encodeURIComponent(message);
+  window.open(`https://wa.me/916238507436?text=${msg}`, "_blank");
 }
 
 
@@ -1169,235 +761,74 @@ Link: ${window.location.href}`;
    REVIEW IMAGE HANDLER
    ========================================================= */
 
-function handleReviewImage(
-  event
-) {
+function handleReviewImage(event) {
+  const file = event.target.files[0];
+  if (!file) return;
 
-  const file =
-    event.target.files[0];
-
-
-  if (!file) {
-
-    return;
-
-  }
-
-
-  if (
-    !file.type.startsWith(
-      "image/"
-    )
-  ) {
-
-    alert(
-      "Please select an image file."
-    );
-
+  if (!file.type.startsWith("image/")) {
+    alert("Please select an image file.");
     event.target.value = "";
-
     return;
-
   }
 
-
-  if (
-    file.size >
-    10 * 1024 * 1024
-  ) {
-
-    alert(
-      "Please choose an image smaller than 10 MB."
-    );
-
+  if (file.size > 10 * 1024 * 1024) {
+    alert("Please choose an image smaller than 10 MB.");
     event.target.value = "";
-
     return;
-
   }
 
+  const reader = new FileReader();
+  reader.onload = function (e) {
+    const image = new Image();
+    image.onload = function () {
+      const maxWidth = 900;
+      const maxHeight = 900;
+      let width = image.width;
+      let height = image.height;
 
-  const reader =
-    new FileReader();
+      if (width > maxWidth) {
+        height = Math.round(height * (maxWidth / width));
+        width = maxWidth;
+      }
+      if (height > maxHeight) {
+        width = Math.round(width * (maxHeight / height));
+        height = maxHeight;
+      }
 
+      const canvas = document.createElement("canvas");
+      canvas.width = width;
+      canvas.height = height;
+      const context = canvas.getContext("2d");
+      context.drawImage(image, 0, 0, width, height);
 
-  reader.onload = function(e) {
+      reviewImageData = canvas.toDataURL("image/jpeg", 0.72);
 
-    const image =
-      new Image();
-
-
-    image.onload =
-      function() {
-
-        const maxWidth =
-          900;
-
-        const maxHeight =
-          900;
-
-
-        let width =
-          image.width;
-
-        let height =
-          image.height;
-
-
-        if (
-          width >
-          maxWidth
-        ) {
-
-          height =
-            Math.round(
-              height *
-              (maxWidth /
-                width)
-            );
-
-          width =
-            maxWidth;
-
-        }
-
-
-        if (
-          height >
-          maxHeight
-        ) {
-
-          width =
-            Math.round(
-              width *
-              (maxHeight /
-                height)
-            );
-
-          height =
-            maxHeight;
-
-        }
-
-
-        const canvas =
-          document.createElement(
-            "canvas"
-          );
-
-
-        canvas.width =
-          width;
-
-        canvas.height =
-          height;
-
-
-        const context =
-          canvas.getContext(
-            "2d"
-          );
-
-
-        context.drawImage(
-          image,
-          0,
-          0,
-          width,
-          height
-        );
-
-
-        reviewImageData =
-          canvas.toDataURL(
-            "image/jpeg",
-            0.72
-          );
-
-
-        const preview =
-          document.getElementById(
-            "reviewImagePreview"
-          );
-
-
-        preview.innerHTML = `
-
-          <div class="review-preview-wrapper">
-
-            <img
-              src="${reviewImageData}"
-              alt="Review image preview"
-            >
-
-
-            <button
-              type="button"
-              class="remove-review-image"
-              onclick="removeReviewImage()"
-              title="Remove image"
-            >
-
-              <i class="fa-solid fa-xmark"></i>
-
-            </button>
-
-          </div>
-
-        `;
-
-      };
-
-
-    image.src =
-      e.target.result;
-
+      const preview = document.getElementById("reviewImagePreview");
+      preview.innerHTML = `
+        <div class="review-preview-wrapper">
+          <img src="${reviewImageData}" alt="Review image preview">
+          <button
+            type="button"
+            class="remove-review-image"
+            onclick="removeReviewImage()"
+            title="Remove image"
+          >
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      `;
+    };
+    image.src = e.target.result;
   };
-
-
-  reader.readAsDataURL(
-    file
-  );
-
+  reader.readAsDataURL(file);
 }
 
-
-/* =========================================================
-   REMOVE REVIEW IMAGE
-   ========================================================= */
-
 function removeReviewImage() {
-
-  reviewImageData =
-    null;
-
-
-  const input =
-    document.getElementById(
-      "reviewImage"
-    );
-
-
-  const preview =
-    document.getElementById(
-      "reviewImagePreview"
-    );
-
-
-  if (input) {
-
-    input.value = "";
-
-  }
-
-
-  if (preview) {
-
-    preview.innerHTML =
-      "";
-
-  }
-
+  reviewImageData = null;
+  const input = document.getElementById("reviewImage");
+  const preview = document.getElementById("reviewImagePreview");
+  if (input) input.value = "";
+  if (preview) preview.innerHTML = "";
 }
 
 
@@ -1406,844 +837,262 @@ function removeReviewImage() {
    ========================================================= */
 
 function submitReview() {
-
-  const name =
-    document
-      .getElementById(
-        "rev-name"
-      )
-      .value
-      .trim();
-
-
-  const text =
-    document
-      .getElementById(
-        "rev-text"
-      )
-      .value
-      .trim();
-
-
-  const rating =
-    document.querySelector(
-      'input[name="stars"]:checked'
-    )?.value;
-
+  const name = document.getElementById("rev-name").value.trim();
+  const text = document.getElementById("rev-text").value.trim();
+  const rating = document.querySelector('input[name="stars"]:checked')?.value;
 
   updateReviewCommentCounter();
 
+  if (text && !validateReviewComment(text)) return;
 
-  if (
-    text &&
-    !validateReviewComment(text)
-  ) {
-
+  if (!name || !rating) {
+    alert("Please provide your name and a rating.");
     return;
-
   }
 
-
-  if (
-    !name ||
-    !rating
-  ) {
-
-    alert(
-      "Please provide your name and a rating."
-    );
-
+  if (!text && !reviewImageData) {
+    alert("Please write a review or add a photo.");
     return;
-
   }
-
-
-  if (
-    !text &&
-    !reviewImageData
-  ) {
-
-    alert(
-      "Please write a review or add a photo."
-    );
-
-    return;
-
-  }
-
 
   const reviewData = {
-
-    productId:
-      productId,
-
-    name:
-      name,
-
-    comment:
-      text,
-
-    rating:
-      Number(rating),
-
-    ownerId:
-      reviewerId,
-
-    createdAt:
-      firebase.firestore
-        .FieldValue
-        .serverTimestamp()
-
+    productId: productId,
+    name: name,
+    comment: text,
+    rating: Number(rating),
+    ownerId: reviewerId,
+    createdAt: firebase.firestore.FieldValue.serverTimestamp()
   };
 
-
-  if (
-    reviewImageData
-  ) {
-
-    reviewData.image =
-      reviewImageData;
-
+  if (reviewImageData) {
+    reviewData.image = reviewImageData;
   }
-
 
   db.collection("reviews")
-    .add(
-      reviewData
-    )
-
+    .add(reviewData)
     .then(() => {
-
-      alert(
-        "Review posted successfully! ✨"
-      );
-
-
+      alert("Review posted successfully! ✨");
       clearReviewForm();
-
     })
-
     .catch(err => {
-
-      console.error(
-        "Error posting review:",
-        err
-      );
-
-
-      alert(
-        "Unable to post review. Please try again."
-      );
-
+      console.error("Error posting review:", err);
+      alert("Unable to post review. Please try again.");
     });
-
 }
-
-
-/* =========================================================
-   CLEAR REVIEW FORM
-   ========================================================= */
 
 function clearReviewForm() {
-
-  document.getElementById(
-    "rev-name"
-  ).value = "";
-
-
-  document.getElementById(
-    "rev-text"
-  ).value = "";
-
-
-  document
-    .querySelectorAll(
-      'input[name="stars"]'
-    )
-    .forEach(
-      el =>
-        el.checked = false
-    );
-
-
+  document.getElementById("rev-name").value = "";
+  document.getElementById("rev-text").value = "";
+  document.querySelectorAll('input[name="stars"]').forEach(el => {
+    el.checked = false;
+  });
   removeReviewImage();
-
+  updateReviewCommentCounter();
 }
 
 
 /* =========================================================
-   REVIEW MENU
+   REVIEW MENU, EDIT & DELETE
    ========================================================= */
 
-function toggleReviewMenu(
-  reviewId
-) {
+function toggleReviewMenu(reviewId) {
+  const menu = document.getElementById("review-menu-" + reviewId);
+  if (!menu) return;
 
-  const menu =
-    document.getElementById(
-      "review-menu-" + reviewId
-    );
+  document.querySelectorAll(".review-menu").forEach(otherMenu => {
+    if (otherMenu !== menu) otherMenu.classList.remove("show");
+  });
 
-
-  if (!menu) {
-
-    return;
-
-  }
-
-
-  document
-    .querySelectorAll(
-      ".review-menu"
-    )
-    .forEach(
-      otherMenu => {
-
-        if (
-          otherMenu !== menu
-        ) {
-
-          otherMenu.classList.remove(
-            "show"
-          );
-
-        }
-
-      }
-    );
-
-
-  menu.classList.toggle(
-    "show"
-  );
-
+  menu.classList.toggle("show");
 }
 
-
-/* =========================================================
-   CLOSE MENUS
-   ========================================================= */
-
-document.addEventListener(
-  "click",
-  function(event) {
-
-    if (
-      !event.target.closest(
-        ".review-menu-container"
-      )
-    ) {
-
-      document
-        .querySelectorAll(
-          ".review-menu"
-        )
-        .forEach(
-          menu =>
-            menu.classList.remove(
-              "show"
-            )
-        );
-
-    }
-
+document.addEventListener("click", function (event) {
+  if (!event.target.closest(".review-menu-container")) {
+    document.querySelectorAll(".review-menu").forEach(menu => {
+      menu.classList.remove("show");
+    });
   }
-);
+});
 
-
-/* =========================================================
-   EDIT REVIEW
-   ========================================================= */
-
-function editReview(
-  reviewId
-) {
-
-  document
-    .querySelectorAll(
-      ".review-menu"
-    )
-    .forEach(
-      menu =>
-        menu.classList.remove(
-          "show"
-        )
-    );
-
+function editReview(reviewId) {
+  document.querySelectorAll(".review-menu").forEach(menu => {
+    menu.classList.remove("show");
+  });
 
   db.collection("reviews")
     .doc(reviewId)
     .get()
-
     .then(doc => {
-
       if (!doc.exists) {
-
-        alert(
-          "Review no longer exists."
-        );
-
+        alert("Review no longer exists.");
         return;
-
       }
 
-
-      const review =
-        doc.data();
-
-
-      if (
-        !review.ownerId
-      ) {
-
-        alert(
-          "This is an older review and its owner cannot be verified."
-        );
-
+      const review = doc.data();
+      if (!review.ownerId) {
+        alert("This is an older review and its owner cannot be verified.");
         return;
-
+      }
+      if (review.ownerId !== reviewerId) {
+        alert("You can only edit your own review.");
+        return;
       }
 
-
-      if (
-        review.ownerId !==
-        reviewerId
-      ) {
-
-        alert(
-          "You can only edit your own review."
-        );
-
-        return;
-
-      }
-
-
-      editingReviewId =
-        reviewId;
-
-
-      document.getElementById(
-        "rev-name"
-      ).value =
-        review.name ||
-        "";
-
-
-      document.getElementById(
-        "rev-text"
-      ).value =
-        review.comment ||
-        "";
-
-
+      editingReviewId = reviewId;
+      document.getElementById("rev-name").value = review.name || "";
+      document.getElementById("rev-text").value = review.comment || "";
       updateReviewCommentCounter();
 
+      document.querySelectorAll('input[name="stars"]').forEach(radio => {
+        radio.checked = Number(radio.value) === Number(review.rating);
+      });
 
-      document
-        .querySelectorAll(
-          'input[name="stars"]'
-        )
-        .forEach(
-          radio => {
-
-            radio.checked =
-              Number(
-                radio.value
-              ) ===
-              Number(
-                review.rating
-              );
-
-          }
-        );
-
-
-      reviewImageData =
-        review.image ||
-        null;
-
-
-      const preview =
-        document.getElementById(
-          "reviewImagePreview"
-        );
-
-
-      if (
-        review.image
-      ) {
-
+      reviewImageData = review.image || null;
+      const preview = document.getElementById("reviewImagePreview");
+      if (review.image) {
         preview.innerHTML = `
-
           <div class="review-preview-wrapper">
-
-            <img
-              src="${review.image}"
-              alt="Current review image"
-            >
-
-
-            <button
-              type="button"
-              class="remove-review-image"
-              onclick="removeReviewImage()"
-            >
-
+            <img src="${review.image}" alt="Current review image">
+            <button type="button" class="remove-review-image" onclick="removeReviewImage()">
               <i class="fa-solid fa-xmark"></i>
-
             </button>
-
           </div>
-
         `;
-
       } else {
-
-        preview.innerHTML =
-          "";
-
+        preview.innerHTML = "";
       }
 
+      const postButton = document.querySelector(".review-form > .primary-btn");
+      postButton.innerHTML = `<i class="fa-solid fa-check"></i> Update Review`;
+      postButton.onclick = updateReview;
 
-      const postButton =
-        document.querySelector(
-          ".review-form > .primary-btn"
-        );
-
-
-      postButton.innerHTML = `
-
-        <i class="fa-solid fa-check"></i>
-
-        Update Review
-
-      `;
-
-
-      postButton.onclick =
-        updateReview;
-
-
-      let cancelButton =
-        document.getElementById(
-          "cancelEditButton"
-        );
-
-
+      let cancelButton = document.getElementById("cancelEditButton");
       if (!cancelButton) {
-
-        cancelButton =
-          document.createElement(
-            "button"
-          );
-
-
-        cancelButton.id =
-          "cancelEditButton";
-
-
-        cancelButton.type =
-          "button";
-
-
-        cancelButton.className =
-          "cancel-edit-button";
-
-
-        cancelButton.innerHTML = `
-
-          <i class="fa-solid fa-xmark"></i>
-
-          Cancel Edit
-
-        `;
-
-
-        cancelButton.onclick =
-          cancelEditReview;
-
-
-        postButton.parentNode.insertBefore(
-          cancelButton,
-          postButton
-        );
-
+        cancelButton = document.createElement("button");
+        cancelButton.id = "cancelEditButton";
+        cancelButton.type = "button";
+        cancelButton.className = "cancel-edit-button";
+        cancelButton.innerHTML = `<i class="fa-solid fa-xmark"></i> Cancel Edit`;
+        cancelButton.onclick = cancelEditReview;
+        postButton.parentNode.insertBefore(cancelButton, postButton);
       }
 
-
-      document
-        .querySelector(
-          ".review-section"
-        )
-        .scrollIntoView({
-          behavior: "smooth",
-          block: "center"
-        });
-
+      document.querySelector(".review-section").scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+      });
     })
-
     .catch(err => {
-
-      console.error(
-        "Error loading review:",
-        err
-      );
-
-
-      alert(
-        "Unable to edit this review."
-      );
-
+      console.error("Error loading review:", err);
+      alert("Unable to edit this review.");
     });
-
 }
 
-
-/* =========================================================
-   UPDATE REVIEW
-   ========================================================= */
-
 function updateReview() {
+  if (!editingReviewId) return;
 
-  if (
-    !editingReviewId
-  ) {
-
-    return;
-
-  }
-
-
-  const name =
-    document
-      .getElementById(
-        "rev-name"
-      )
-      .value
-      .trim();
-
-
-  const text =
-    document
-      .getElementById(
-        "rev-text"
-      )
-      .value
-      .trim();
-
-
-  const rating =
-    document.querySelector(
-      'input[name="stars"]:checked'
-    )?.value;
-
+  const name = document.getElementById("rev-name").value.trim();
+  const text = document.getElementById("rev-text").value.trim();
+  const rating = document.querySelector('input[name="stars"]:checked')?.value;
 
   updateReviewCommentCounter();
+  if (text && !validateReviewComment(text)) return;
 
-
-  if (
-    text &&
-    !validateReviewComment(text)
-  ) {
-
+  if (!name || !rating) {
+    alert("Please provide your name and a rating.");
     return;
-
   }
 
-
-  if (
-    !name ||
-    !rating
-  ) {
-
-    alert(
-      "Please provide your name and a rating."
-    );
-
+  if (!text && !reviewImageData) {
+    alert("Please write a review or add a photo.");
     return;
-
   }
-
-
-  if (
-    !text &&
-    !reviewImageData
-  ) {
-
-    alert(
-      "Please write a review or add a photo."
-    );
-
-    return;
-
-  }
-
 
   db.collection("reviews")
     .doc(editingReviewId)
     .get()
-
     .then(doc => {
-
-      if (!doc.exists) {
-
-        throw new Error(
-          "Review not found."
-        );
-
+      if (!doc.exists) throw new Error("Review not found.");
+      const review = doc.data();
+      if (review.ownerId !== reviewerId) {
+        throw new Error("You are not allowed to edit this review.");
       }
-
-
-      const review =
-        doc.data();
-
-
-      if (
-        review.ownerId !==
-        reviewerId
-      ) {
-
-        throw new Error(
-          "You are not allowed to edit this review."
-        );
-
-      }
-
 
       const updateData = {
-
-        name:
-          name,
-
-        comment:
-          text,
-
-        rating:
-          Number(rating),
-
-        updatedAt:
-          firebase.firestore
-            .FieldValue
-            .serverTimestamp()
-
+        name: name,
+        comment: text,
+        rating: Number(rating),
+        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
       };
 
-
-      if (
-        reviewImageData
-      ) {
-
-        updateData.image =
-          reviewImageData;
-
+      if (reviewImageData) {
+        updateData.image = reviewImageData;
       } else {
-
-        updateData.image =
-          firebase.firestore
-            .FieldValue
-            .delete();
-
+        updateData.image = firebase.firestore.FieldValue.delete();
       }
 
-
-      return db.collection(
-        "reviews"
-      )
-      .doc(editingReviewId)
-      .update(
-        updateData
-      );
-
+      return db.collection("reviews").doc(editingReviewId).update(updateData);
     })
-
     .then(() => {
-
-      alert(
-        "Review updated successfully! ✨"
-      );
-
-
+      alert("Review updated successfully! ✨");
       cancelEditReview();
-
     })
-
     .catch(err => {
-
-      console.error(
-        "Error updating review:",
-        err
-      );
-
-
-      alert(
-        err.message ||
-        "Unable to update review."
-      );
-
+      console.error("Error updating review:", err);
+      alert(err.message || "Unable to update review.");
     });
-
 }
-
-
-/* =========================================================
-   CANCEL EDIT
-   ========================================================= */
 
 function cancelEditReview() {
-
-  editingReviewId =
-    null;
-
-
+  editingReviewId = null;
   clearReviewForm();
 
-
-  const postButton =
-    document.querySelector(
-      ".review-form > .primary-btn"
-    );
-
-
+  const postButton = document.querySelector(".review-form > .primary-btn");
   if (postButton) {
-
-    postButton.innerHTML =
-      "Post Review";
-
-
-    postButton.onclick =
-      submitReview;
-
+    postButton.innerHTML = "Post Review";
+    postButton.onclick = submitReview;
   }
 
-
-  const cancelButton =
-    document.getElementById(
-      "cancelEditButton"
-    );
-
-
-  if (cancelButton) {
-
-    cancelButton.remove();
-
-  }
-
+  const cancelButton = document.getElementById("cancelEditButton");
+  if (cancelButton) cancelButton.remove();
 }
 
-
-/* =========================================================
-   DELETE REVIEW
-   ========================================================= */
-
-function deleteReview(
-  reviewId
-) {
-
-  document
-    .querySelectorAll(
-      ".review-menu"
-    )
-    .forEach(
-      menu =>
-        menu.classList.remove(
-          "show"
-        )
-    );
-
+function deleteReview(reviewId) {
+  document.querySelectorAll(".review-menu").forEach(menu => {
+    menu.classList.remove("show");
+  });
 
   db.collection("reviews")
     .doc(reviewId)
     .get()
-
     .then(doc => {
-
       if (!doc.exists) {
-
-        alert(
-          "Review no longer exists."
-        );
-
+        alert("Review no longer exists.");
         return;
-
       }
 
-
-      const review =
-        doc.data();
-
-
-      if (
-        !review.ownerId
-      ) {
-
-        alert(
-          "This is an older review and its owner cannot be verified."
-        );
-
+      const review = doc.data();
+      if (!review.ownerId) {
+        alert("This is an older review and its owner cannot be verified.");
         return;
-
+      }
+      if (review.ownerId !== reviewerId) {
+        alert("You can only delete your own review.");
+        return;
       }
 
+      const confirmed = confirm("Are you sure you want to delete this review?");
+      if (!confirmed) return;
 
-      if (
-        review.ownerId !==
-        reviewerId
-      ) {
-
-        alert(
-          "You can only delete your own review."
-        );
-
-        return;
-
-      }
-
-
-      const confirmed =
-        confirm(
-          "Are you sure you want to delete this review?"
-        );
-
-
-      if (!confirmed) {
-
-        return;
-
-      }
-
-
-      return db.collection(
-        "reviews"
-      )
-      .doc(reviewId)
-      .delete();
-
+      return db.collection("reviews").doc(reviewId).delete();
     })
-
     .then(() => {
-
-      console.log(
-        "Review delete operation completed."
-      );
-
+      console.log("Review delete operation completed.");
     })
-
     .catch(err => {
-
-      console.error(
-        "Error deleting review:",
-        err
-      );
-
-
-      alert(
-        err.message ||
-        "Unable to delete review."
-      );
-
+      console.error("Error deleting review:", err);
+      alert(err.message || "Unable to delete review.");
     });
-
 }
 
 
@@ -2252,327 +1101,122 @@ function deleteReview(
    ========================================================= */
 
 function loadReviews() {
-
   db.collection("reviews")
-    .where(
-      "productId",
-      "==",
-      productId
-    )
-
+    .where("productId", "==", productId)
     .onSnapshot(
-
       snap => {
+        const display = document.getElementById("reviews-display");
+        display.innerHTML = "";
 
-        const display =
-          document.getElementById(
-            "reviews-display"
-          );
-
-
-        display.innerHTML =
-          "";
-
-
-        if (
-          snap.empty
-        ) {
-
+        if (snap.empty) {
           display.innerHTML = `
-
-            <p
-              class="muted"
-              style="text-align:center;"
-            >
-
-              No reviews yet.
-              Be the first to share
-              your thoughts!
-
+            <p class="muted" style="text-align:center;">
+              No reviews yet. Be the first to share your thoughts!
             </p>
-
           `;
-
           return;
-
         }
 
+        snap.forEach(doc => {
+          const r = doc.data();
+          const reviewId = doc.id;
+          const stars = "★".repeat(r.rating) + "☆".repeat(5 - r.rating);
 
-        snap.forEach(
-          doc => {
-
-            const r =
-              doc.data();
-
-
-            const reviewId =
-              doc.id;
-
-
-            const stars =
-              "★".repeat(
-                r.rating
-              ) +
-              "☆".repeat(
-                5 - r.rating
-              );
-
-
-            const menuHtml = `
-
-              <div
-                class="review-menu-container"
+          const menuHtml = `
+            <div class="review-menu-container">
+              <button
+                type="button"
+                class="review-menu-button"
+                onclick="event.stopPropagation(); toggleReviewMenu('${reviewId}')"
+                aria-label="Review options"
               >
-
+                <i class="fa-solid fa-ellipsis-vertical"></i>
+              </button>
+              <div class="review-menu" id="review-menu-${reviewId}">
+                <button type="button" onclick="event.stopPropagation(); editReview('${reviewId}')">
+                  <i class="fa-solid fa-pen"></i>
+                  Edit Review
+                </button>
                 <button
                   type="button"
-                  class="review-menu-button"
-                  onclick="
-                    event.stopPropagation();
-                    toggleReviewMenu('${reviewId}')
-                  "
-                  aria-label="Review options"
+                  class="delete-review-option"
+                  onclick="event.stopPropagation(); deleteReview('${reviewId}')"
                 >
-
-                  <i class="fa-solid fa-ellipsis-vertical"></i>
-
+                  <i class="fa-solid fa-trash"></i>
+                  Delete Review
                 </button>
+              </div>
+            </div>
+          `;
 
+          const commentHtml = r.comment
+            ? `<p class="review-comment">${escapeHtml(r.comment)}</p>`
+            : "";
 
-                <div
-                  class="review-menu"
-                  id="review-menu-${reviewId}"
+          const imageHtml = r.image
+            ? `
+              <div class="review-photo">
+                <img
+                  src="${r.image}"
+                  alt="Customer review photo"
+                  onclick="openReviewImage('${r.image}')"
                 >
-
-                  <button
-                    type="button"
-                    onclick="
-                      event.stopPropagation();
-                      editReview('${reviewId}')
-                    "
-                  >
-
-                    <i class="fa-solid fa-pen"></i>
-
-                    Edit Review
-
-                  </button>
-
-
-                  <button
-                    type="button"
-                    class="delete-review-option"
-                    onclick="
-                      event.stopPropagation();
-                      deleteReview('${reviewId}')
-                    "
-                  >
-
-                    <i class="fa-solid fa-trash"></i>
-
-                    Delete Review
-
-                  </button>
-
-                </div>
-
               </div>
+            `
+            : "";
 
-            `;
-
-
-            const commentHtml =
-              r.comment
-                ? `
-
-                  <p class="review-comment">
-
-                    ${escapeHtml(
-                      r.comment
-                    )}
-
-                  </p>
-
-                `
-                : "";
-
-
-            const imageHtml =
-              r.image
-                ? `
-
-                  <div class="review-photo">
-
-                    <img
-                      src="${r.image}"
-                      alt="Customer review photo"
-                      onclick="openReviewImage('${r.image}')"
-                    >
-
-                  </div>
-
-                `
-                : "";
-
-
-            display.innerHTML += `
-
-              <div
-                class="review-item"
-              >
-
-                <div class="review-top">
-
-                  <strong>
-
-                    ${escapeHtml(
-                      r.name
-                    )}
-
-                  </strong>
-
-
-                  <span class="stars-text">
-
-                    ${stars}
-
-                  </span>
-
-
+          display.innerHTML += `
+            <div class="review-item">
+              <div class="review-top">
+                <strong>${escapeHtml(r.name || "Customer")}</strong>
+                <div style="display:flex; align-items:center; gap:10px;">
+                  <span class="stars-text">${stars}</span>
                   ${menuHtml}
-
                 </div>
-
-
-                ${commentHtml}
-
-
-                ${imageHtml}
-
               </div>
-
-            `;
-
-          }
-        );
-
+              ${commentHtml}
+              ${imageHtml}
+            </div>
+          `;
+        });
       },
-
       err => {
-
-        console.error(
-          "Firestore Error:",
-          err
-        );
-
-
-        document.getElementById(
-          "reviews-display"
-        ).innerHTML = `
-
-          <p class="muted">
-
-            Failed to load reviews.
-
-          </p>
-
+        console.error("Firestore Error:", err);
+        document.getElementById("reviews-display").innerHTML = `
+          <p class="muted">Failed to load reviews.</p>
         `;
-
       }
-
     );
-
 }
 
 
 /* =========================================================
-   ESCAPE HTML
+   ESCAPE HTML & IMAGE LIGHTBOX
    ========================================================= */
 
-function escapeHtml(
-  text
-) {
-
-  const div =
-    document.createElement(
-      "div"
-    );
-
-
-  div.textContent =
-    text;
-
-
+function escapeHtml(text) {
+  const div = document.createElement("div");
+  div.textContent = text;
   return div.innerHTML;
-
 }
 
-
-/* =========================================================
-   OPEN REVIEW IMAGE
-   ========================================================= */
-
-function openReviewImage(
-  image
-) {
-
-  const viewer =
-    document.createElement(
-      "div"
-    );
-
-
-  viewer.className =
-    "review-image-viewer";
-
-
+function openReviewImage(image) {
+  const viewer = document.createElement("div");
+  viewer.className = "review-image-viewer";
   viewer.innerHTML = `
-
     <div class="review-image-viewer-content">
-
-      <button
-        class="review-image-close"
-        onclick="
-          this.parentElement.parentElement.remove()
-        "
-      >
-
+      <button class="review-image-close" onclick="this.parentElement.parentElement.remove()">
         <i class="fa-solid fa-xmark"></i>
-
       </button>
-
-
-      <img
-        src="${image}"
-        alt="Customer review"
-      >
-
+      <img src="${image}" alt="Product photo">
     </div>
-
   `;
 
+  viewer.addEventListener("click", function (event) {
+    if (event.target === viewer) viewer.remove();
+  });
 
-  viewer.addEventListener(
-    "click",
-    function(event) {
-
-      if (
-        event.target ===
-        viewer
-      ) {
-
-        viewer.remove();
-
-      }
-
-    }
-  );
-
-
-  document.body.appendChild(
-    viewer
-  );
-
+  document.body.appendChild(viewer);
 }
 
 </script>
@@ -2585,204 +1229,174 @@ function openReviewImage(
    ========================================================= */
 
 .product-back-button {
-
-  position:
-    fixed;
-
-  top:
-    18px;
-
-  left:
-    18px;
-
-  width:
-    52px;
-
-  height:
-    52px;
-
-  border:
-    1px solid #E4DED4;
-
-  border-radius:
-    14px;
-
-  background:
-    #FFFFFF;
-
-  color:
-    #2D2720;
-
-  display:
-    flex;
-
-  align-items:
-    center;
-
-  justify-content:
-    center;
-
-  font-size:
-    23px;
-
-  cursor:
-    pointer;
-
-  z-index:
-    1000;
-
-  box-shadow:
-    0 5px 18px
-    rgba(45, 39, 30, 0.08);
-
-  transition:
-    all 0.2s ease;
-
+  position: fixed;
+  top: 12px;
+  left: 16px;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #E4DED4;
+  border-radius: 14px;
+  background: #FFFFFF;
+  color: #2D2720;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  cursor: pointer;
+  z-index: 1000;
+  box-shadow: 0 5px 18px rgba(45, 39, 30, 0.08);
+  transition: all 0.2s ease;
 }
-
 
 .product-back-button:hover {
-
-  color:
-    var(--primary);
-
-  border-color:
-    var(--primary);
-
-  transform:
-    translateX(-2px);
-
+  color: var(--primary);
+  border-color: var(--primary);
+  transform: translateX(-2px);
 }
 
-
 .product-back-button:active {
-
-  transform:
-    scale(0.94);
-
+  transform: scale(0.94);
 }
 
 
 /* =========================================================
-   PRODUCT DETAILS
+   PRODUCT DETAILS & MULTI-IMAGE GALLERY
    ========================================================= */
 
 .product-layout {
-
   display: grid;
-
-  grid-template-columns:
-    1.2fr 1fr;
-
+  grid-template-columns: 1.2fr 1fr;
   gap: 40px;
-
   margin-top: 20px;
-
   align-items: start;
-
 }
-
 
 .image-section {
-
   display: flex;
-
   gap: 15px;
-
+  align-items: flex-start;
 }
-
 
 .thumbs {
-
   display: flex;
-
   flex-direction: column;
-
   gap: 12px;
-
   width: 85px;
-
   flex-shrink: 0;
-
+  max-height: 600px;
+  overflow-y: auto;
 }
-
 
 .thumbs img {
-
   width: 85px;
-
   height: 85px;
-
   object-fit: cover;
-
   border-radius: 10px;
-
   cursor: pointer;
-
   border: 2px solid transparent;
-
   background: #EEE9DF;
-
+  flex-shrink: 0;
+  transition: border-color 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
+  opacity: 0.78;
 }
-
 
 .thumbs img:hover {
-
-  border-color:
-    var(--primary);
-
+  border-color: var(--primary);
+  opacity: 1;
 }
 
+.thumbs img.active-thumb {
+  border-color: var(--primary);
+  opacity: 1;
+  box-shadow: 0 4px 12px rgba(89, 173, 147, 0.25);
+}
+
+.main-img-stage {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #EEE9DF;
+}
 
 .main-img {
-
+  display: block;
   width: 100%;
-
-  max-height: 550px;
-
+  max-height: 600px;
   object-fit: cover;
-
   border-radius: 20px;
-
   background: #EEE9DF;
-
+  cursor: zoom-in;
 }
 
+.gallery-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.88);
+  color: #252525;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 14px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+  transition: background 0.2s ease, transform 0.2s ease;
+  z-index: 2;
+}
+
+.gallery-nav:hover {
+  background: #FFFFFF;
+  color: var(--primary);
+  transform: translateY(-50%) scale(1.06);
+}
+
+.gallery-prev {
+  left: 12px;
+}
+
+.gallery-next {
+  right: 12px;
+}
+
+.gallery-counter {
+  position: absolute;
+  bottom: 14px;
+  right: 14px;
+  background: rgba(37, 37, 37, 0.72);
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: 999px;
+  letter-spacing: 0.04em;
+  pointer-events: none;
+  z-index: 2;
+}
 
 .details h2 {
-
   font-size: 32px;
-
-  margin-bottom: 10px;
-
+  margin-bottom: 15px;
   color: var(--text);
-
 }
-
 
 .details .desc {
-
-  font-size: 16px;
-
+  font-size: 15px;
   color: var(--muted);
-
-  margin-bottom: 25px;
-
-  line-height: 1.6;
-
+  line-height: 1.7;
+  margin-bottom: 20px;
 }
 
-
 .details .price {
-
-  font-size: 36px;
-
+  font-size: 28px;
   font-weight: 700;
-
   color: var(--primary);
-
-  margin-bottom: 25px;
-
+  margin-bottom: 20px;
 }
 
 
@@ -2791,118 +1405,57 @@ function openReviewImage(
    ========================================================= */
 
 .size-section {
-
-  margin-bottom: 28px;
-
+  margin-bottom: 24px;
 }
-
 
 .size-header {
-
   display: flex;
-
   justify-content: space-between;
-
   align-items: center;
-
-  margin-bottom: 14px;
-
-  gap: 10px;
-
+  margin-bottom: 12px;
 }
-
 
 .size-title {
-
-  font-size: 16px;
-
+  font-size: 15px;
   font-weight: 700;
-
   color: var(--text);
-
 }
-
 
 .selected-size-text {
-
   font-size: 13px;
-
   color: var(--muted);
-
 }
-
 
 .size-options {
-
   display: flex;
-
   flex-wrap: wrap;
-
   gap: 10px;
-
 }
-
 
 .size-option {
-
-  width: 48px;
-
-  height: 48px;
-
-  border-radius: 50%;
-
-  border: 1.5px solid #D8D2C7;
-
+  min-width: 48px;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 1.5px solid #DDD6CA;
   background: #FFFFFF;
-
   color: var(--text);
-
-  font-size: 12px;
-
   font-weight: 600;
-
+  font-size: 14px;
   cursor: pointer;
-
-  display: flex;
-
-  align-items: center;
-
-  justify-content: center;
-
   transition: all 0.2s ease;
-
 }
-
 
 .size-option:hover {
-
-  border-color:
-    var(--primary);
-
-  color:
-    var(--primary);
-
-  transform:
-    translateY(-2px);
-
+  border-color: var(--primary);
+  color: var(--primary);
 }
 
-
 .size-option.selected {
-
-  background:
-    var(--primary);
-
-  border-color:
-    var(--primary);
-
-  color:
-    #FFFFFF;
-
-  box-shadow:
-    0 5px 15px
-    rgba(89, 173, 147, 0.25);
-
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #FFFFFF;
+  box-shadow: 0 6px 14px rgba(89, 173, 147, 0.25);
 }
 
 
@@ -2911,1131 +1464,527 @@ function openReviewImage(
    ========================================================= */
 
 .actions {
-
   display: flex;
-
-  flex-direction: column;
-
+  flex-wrap: wrap;
   gap: 12px;
-
 }
-
-
-/* =========================================================
-   FAVORITE
-   ========================================================= */
 
 .favorite-details-btn {
-
-  background:
-    #FFFFFF;
-
-  color:
-    var(--primary);
-
-  border:
-    1px solid var(--primary);
-
+  background: #FFFFFF;
+  color: var(--text);
+  border: 1.5px solid #DDD6CA;
 }
-
 
 .favorite-details-btn:hover {
-
-  background:
-    var(--primary);
-
-  color:
-    #FFFFFF;
-
+  border-color: #E25563;
+  color: #E25563;
 }
 
-
 .favorite-details-btn.active {
-
-  background:
-    var(--primary);
-
-  color:
-    #FFFFFF;
-
+  background: #FFF1F3;
+  border-color: #E25563;
+  color: #E25563;
 }
 
 
 /* =========================================================
-   REVIEW FORM
+   REVIEWS
    ========================================================= */
 
 .review-form {
-
   display: flex;
-
   flex-direction: column;
-
-  gap: 15px;
-
-  margin-bottom: 40px;
-
-  align-items: center;
-
+  gap: 14px;
+  margin-bottom: 30px;
 }
 
-
-.review-form input,
 .review-form textarea {
-
-  background:
-    #FFFFFF;
-
-  border:
-    1px solid var(--border);
-
-  color:
-    var(--text);
-
-  padding:
-    15px;
-
-  border-radius:
-    12px;
-
-  outline:
-    none;
-
-  width:
-    100%;
-
-  font-family:
-    inherit;
-
-  transition:
-    0.2s ease;
-
+  width: 100%;
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid #E4DED4;
+  font-family: inherit;
+  font-size: 14px;
+  resize: vertical;
+  outline: none;
 }
 
-
-.review-form input:focus,
 .review-form textarea:focus {
-
-  border-color:
-    var(--primary);
-
-  box-shadow:
-    0 0 0 3px
-    rgba(89, 173, 147, 0.10);
-
+  border-color: var(--primary);
 }
-
 
 .review-comment-counter {
-
-  width: 100%;
-  box-sizing: border-box;
+  font-size: 12px;
+  color: var(--muted);
   text-align: right;
   margin-top: -8px;
-  font-size: 13px;
-  color: var(--muted);
-  transition: 0.2s ease;
-
 }
 
 .review-comment-counter.warning {
-  color: #c58a2a;
-  font-weight: 600;
+  color: #C77C1A;
 }
 
 .review-comment-counter.limit {
-  color: #c94b4b;
-  font-weight: 700;
+  color: #D64545;
+  font-weight: 600;
 }
-
-
-/* =========================================================
-   STAR RATING
-   ========================================================= */
 
 .star-rating {
-
   display: flex;
-
-  flex-direction:
-    row-reverse;
-
-  justify-content:
-    center;
-
-  font-size:
-    32px;
-
-  margin:
-    15px 0;
-
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+  gap: 6px;
 }
-
 
 .star-rating input {
-
-  display:
-    none;
-
+  display: none;
 }
-
 
 .star-rating label {
-
-  color:
-    #D8D2C7;
-
-  cursor:
-    pointer;
-
-  transition:
-    0.2s;
-
+  font-size: 28px;
+  color: #D8D1C5;
+  cursor: pointer;
+  transition: color 0.15s ease;
 }
-
 
 .star-rating input:checked ~ label,
 .star-rating label:hover,
 .star-rating label:hover ~ label {
-
-  color:
-    var(--primary);
-
+  color: #E3A72F;
 }
-
-
-/* =========================================================
-   REVIEW IMAGE
-   ========================================================= */
 
 .review-image-upload {
-
-  width:
-    100%;
-
-  display:
-    flex;
-
-  flex-direction:
-    column;
-
-  align-items:
-    center;
-
-  gap:
-    8px;
-
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
-
 
 .review-image-upload input[type="file"] {
-
-  display:
-    none;
-
+  display: none;
 }
-
 
 .review-image-button {
-
-  display:
-    inline-flex;
-
-  align-items:
-    center;
-
-  justify-content:
-    center;
-
-  gap:
-    8px;
-
-  padding:
-    11px 20px;
-
-  border:
-    1px solid var(--primary);
-
-  border-radius:
-    25px;
-
-  color:
-    var(--primary);
-
-  background:
-    #FFFFFF;
-
-  cursor:
-    pointer;
-
-  font-weight:
-    600;
-
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  padding: 10px 16px;
+  border-radius: 12px;
+  border: 1px dashed var(--primary);
+  color: var(--primary);
+  background: rgba(89, 173, 147, 0.06);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
 }
-
 
 .review-image-hint {
-
-  font-size:
-    12px;
-
-  color:
-    var(--muted);
-
-  text-align:
-    center;
-
-  margin:
-    0;
-
+  font-size: 12px;
+  color: var(--muted);
+  margin: 0;
 }
-
 
 .review-image-preview {
-
-  width:
-    100%;
-
-  display:
-    flex;
-
-  justify-content:
-    center;
-
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
 }
-
 
 .review-preview-wrapper {
-
-  position:
-    relative;
-
-  width:
-    150px;
-
-  height:
-    150px;
-
+  position: relative;
+  display: inline-block;
 }
-
 
 .review-preview-wrapper img {
-
-  width:
-    150px;
-
-  height:
-    150px;
-
-  object-fit:
-    cover;
-
-  border-radius:
-    14px;
-
-  border:
-    1px solid var(--border);
-
+  width: 96px;
+  height: 96px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid #E4DED4;
 }
-
 
 .remove-review-image {
-
-  position:
-    absolute;
-
-  top:
-    -8px;
-
-  right:
-    -8px;
-
-  width:
-    30px;
-
-  height:
-    30px;
-
-  border:
-    none;
-
-  border-radius:
-    50%;
-
-  background:
-    #FFFFFF;
-
-  color:
-    #555;
-
-  cursor:
-    pointer;
-
-  display:
-    grid;
-
-  place-items:
-    center;
-
-  box-shadow:
-    0 4px 12px
-    rgba(0, 0, 0, 0.15);
-
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: none;
+  background: #252525;
+  color: #FFFFFF;
+  cursor: pointer;
+  font-size: 12px;
 }
-
-
-/* =========================================================
-   CANCEL EDIT
-   ========================================================= */
 
 .cancel-edit-button {
-
-  width:
-    100%;
-
-  max-width:
-    220px;
-
-  padding:
-    12px 20px;
-
-  border:
-    1px solid var(--border);
-
-  border-radius:
-    25px;
-
-  background:
-    #FFFFFF;
-
-  color:
-    var(--muted);
-
-  cursor:
-    pointer;
-
-  font-family:
-    inherit;
-
-  font-weight:
-    600;
-
+  max-width: 220px;
+  padding: 12px 18px;
+  border-radius: 12px;
+  border: 1px solid #DDD6CA;
+  background: #FFFFFF;
+  color: var(--text);
+  font-weight: 600;
+  cursor: pointer;
 }
-
-
-/* =========================================================
-   REVIEW ITEM
-   ========================================================= */
 
 .review-item {
-
-  position:
-    relative;
-
-  background:
-    var(--card-soft);
-
-  padding:
-    20px;
-
-  border-radius:
-    15px;
-
-  margin-bottom:
-    15px;
-
-  border-left:
-    4px solid var(--primary);
-
-  border-top:
-    1px solid var(--border);
-
-  border-right:
-    1px solid var(--border);
-
-  border-bottom:
-    1px solid var(--border);
-
-  text-align:
-    left;
-
+  background: #FFFFFF;
+  border: 1px solid #ECE6DC;
+  border-radius: 16px;
+  padding: 18px;
+  margin-bottom: 14px;
 }
-
 
 .review-top {
-
-  display:
-    flex;
-
-  justify-content:
-    space-between;
-
-  align-items:
-    center;
-
-  gap:
-    15px;
-
-  margin-bottom:
-    10px;
-
-  padding-right:
-    45px;
-
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
 }
-
-
-/* =========================================================
-   THREE DOT
-   ========================================================= */
 
 .review-menu-container {
-
-  position:
-    absolute;
-
-  top:
-    10px;
-
-  right:
-    10px;
-
-  z-index:
-    50;
-
+  position: relative;
 }
-
 
 .review-menu-button {
-
-  width:
-    38px;
-
-  height:
-    38px;
-
-  border:
-    1px solid transparent;
-
-  border-radius:
-    50%;
-
-  background:
-    #FFFFFF;
-
-  color:
-    var(--muted);
-
-  cursor:
-    pointer;
-
-  display:
-    flex;
-
-  align-items:
-    center;
-
-  justify-content:
-    center;
-
-  font-size:
-    18px;
-
-  transition:
-    all 0.2s ease;
-
-  box-shadow:
-    0 2px 8px
-    rgba(0, 0, 0, 0.06);
-
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 8px;
 }
-
 
 .review-menu-button:hover {
-
-  background:
-    var(--primary);
-
-  color:
-    #FFFFFF;
-
-  border-color:
-    var(--primary);
-
+  background: #F4F0E8;
+  color: var(--text);
 }
-
 
 .review-menu {
-
-  position:
-    absolute;
-
-  top:
-    43px;
-
-  right:
-    0;
-
-  width:
-    175px;
-
-  background:
-    #FFFFFF;
-
-  border:
-    1px solid var(--border);
-
-  border-radius:
-    12px;
-
-  padding:
-    6px;
-
-  box-shadow:
-    0 10px 30px
-    rgba(45, 39, 30, 0.18);
-
-  display:
-    none;
-
-  z-index:
-    999;
-
+  display: none;
+  position: absolute;
+  right: 0;
+  top: 100%;
+  min-width: 150px;
+  background: #FFFFFF;
+  border: 1px solid #E6E0D6;
+  border-radius: 12px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.1);
+  z-index: 20;
+  overflow: hidden;
 }
-
 
 .review-menu.show {
-
-  display:
-    block;
-
+  display: block;
 }
-
 
 .review-menu button {
-
-  width:
-    100%;
-
-  display:
-    flex;
-
-  align-items:
-    center;
-
-  gap:
-    10px;
-
-  padding:
-    11px 12px;
-
-  border:
-    none;
-
-  background:
-    transparent;
-
-  color:
-    var(--text);
-
-  border-radius:
-    8px;
-
-  cursor:
-    pointer;
-
-  text-align:
-    left;
-
-  font-family:
-    inherit;
-
-  font-size:
-    14px;
-
+  width: 100%;
+  text-align: left;
+  padding: 10px 14px;
+  border: none;
+  background: transparent;
+  font-size: 13px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text);
 }
-
 
 .review-menu button:hover {
-
-  background:
-    rgba(89, 173, 147, 0.10);
-
-  color:
-    var(--primary);
-
+  background: #F7F4ED;
 }
-
 
 .review-menu .delete-review-option {
-
-  color:
-    #D9534F;
-
+  color: #D64545;
 }
-
-
-/* =========================================================
-   REVIEW CONTENT
-   ========================================================= */
 
 .stars-text {
-
-  color:
-    var(--primary);
-
-  font-size:
-    14px;
-
-  letter-spacing:
-    2px;
-
+  color: #E3A72F;
+  letter-spacing: 2px;
+  font-size: 15px;
 }
-
 
 .review-comment {
-
-  color:
-    var(--text);
-
-  line-height:
-    1.6;
-
-  margin:
-    5px 0 15px;
-
-  white-space:
-    pre-wrap;
-
-  word-break:
-    break-word;
-
+  margin: 6px 0 0;
+  color: #3F3D39;
+  line-height: 1.6;
+  font-size: 14px;
 }
-
 
 .review-photo {
-
-  margin-top:
-    12px;
-
+  margin-top: 10px;
 }
 
-
 .review-photo img {
-
-  display:
-    block;
-
-  width:
-    100%;
-
-  max-width:
-    320px;
-
-  max-height:
-    320px;
-
-  object-fit:
-    cover;
-
-  border-radius:
-    14px;
-
-  cursor:
-    zoom-in;
-
-  border:
-    1px solid var(--border);
-
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 12px;
+  cursor: zoom-in;
+  border: 1px solid #ECE6DC;
 }
 
 
 /* =========================================================
-   REVIEW IMAGE VIEWER
+   LIGHTBOX VIEWER
    ========================================================= */
 
 .review-image-viewer {
-
-  position:
-    fixed;
-
-  inset:
-    0;
-
-  background:
-    rgba(0, 0, 0, 0.82);
-
-  z-index:
-    9999;
-
-  display:
-    flex;
-
-  align-items:
-    center;
-
-  justify-content:
-    center;
-
-  padding:
-    30px;
-
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.82);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 20px;
 }
-
 
 .review-image-viewer-content {
-
-  position:
-    relative;
-
-  max-width:
-    900px;
-
-  max-height:
-    90vh;
-
+  position: relative;
+  max-width: 92vw;
+  max-height: 90vh;
 }
-
 
 .review-image-viewer-content img {
-
-  display:
-    block;
-
-  max-width:
-    100%;
-
-  max-height:
-    85vh;
-
-  object-fit:
-    contain;
-
-  border-radius:
-    14px;
-
+  max-width: 92vw;
+  max-height: 88vh;
+  border-radius: 14px;
+  object-fit: contain;
+  display: block;
 }
-
 
 .review-image-close {
-
-  position:
-    absolute;
-
-  top:
-    -45px;
-
-  right:
-    0;
-
-  width:
-    38px;
-
-  height:
-    38px;
-
-  border:
-    none;
-
-  border-radius:
-    50%;
-
-  background:
-    #FFFFFF;
-
-  color:
-    #333;
-
-  cursor:
-    pointer;
-
+  position: absolute;
+  top: -14px;
+  right: -14px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: #FFFFFF;
+  color: #252525;
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
 }
 
 
 /* =========================================================
-   MOBILE
+   BOUTIQUE FOOTER
    ========================================================= */
 
-@media (max-width: 768px) {
-
-  .product-back-button {
-
-    top:
-      18px;
-
-    left:
-      18px;
-
-    width:
-      50px;
-
-    height:
-      50px;
-
-  }
-
-
-  .product-layout {
-
-    grid-template-columns:
-      1fr;
-
-    gap:
-      25px;
-
-  }
-
-
-  .image-section {
-
-    flex-direction:
-      column-reverse;
-
-  }
-
-
-  .thumbs {
-
-    flex-direction:
-      row;
-
-    width:
-      100%;
-
-    overflow-x:
-      auto;
-
-    padding-bottom:
-      10px;
-
-  }
-
-
-  .thumbs img {
-
-    width:
-      70px;
-
-    height:
-      70px;
-
-  }
-
-
-  .details h2 {
-
-    font-size:
-      24px;
-
-  }
-
-
-  .details .price {
-
-    font-size:
-      28px;
-
-  }
-
-
-  .size-options {
-
-    gap:
-      8px;
-
-  }
-
-
-  .size-option {
-
-    width:
-      44px;
-
-    height:
-      44px;
-
-    font-size:
-      11px;
-
-  }
-
-
-  .size-header {
-
-    align-items:
-      flex-start;
-
-    flex-direction:
-      column;
-
-    gap:
-      4px;
-
-  }
-
-
-  .review-photo img {
-
-    max-width:
-      100%;
-
-    max-height:
-      280px;
-
-  }
-
-
-  .review-menu {
-
-    width:
-      160px;
-
-  }
-
+.pd-footer {
+  background: #FFFFFF;
+  border-top: 1px solid #E8E2D8;
+  margin-top: 40px;
+  padding: 46px 24px 24px;
+  color: #4A4741;
 }
 
-
-
-/* =========================================================
-   MOBILE PAGE SCROLL + SYMMETRY FIX
-   ========================================================= */
-
-html {
-
-  width: 100%;
-
-  min-height: 100%;
-
-  overflow-x: hidden;
-
-  overflow-y: auto;
-
-  -webkit-text-size-adjust: 100%;
-
+.pd-footer-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1.2fr;
+  gap: 36px;
+  align-items: start;
 }
 
-body {
+.pd-footer-brand h3 {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 28px;
+  font-weight: 600;
+  color: #252525;
+  margin: 0 0 6px;
+  letter-spacing: 0.02em;
+}
 
-  width: 100%;
+.pd-footer-tagline {
+  font-family: "Playfair Display", Georgia, serif;
+  font-style: italic;
+  font-size: 14.5px;
+  color: #77736B;
+  margin: 0 0 18px;
+}
 
-  min-height: 100vh;
+.pd-footer-socials {
+  display: flex;
+  gap: 10px;
+}
 
-  height: auto;
+.pd-footer-socials a {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid #E4DED4;
+  background: #F7F4ED;
+  color: #252525;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
 
-  overflow-x: hidden;
+.pd-footer-socials a:hover {
+  background: #59AD93;
+  border-color: #59AD93;
+  color: #FFFFFF;
+  transform: translateY(-2px);
+}
 
-  overflow-y: auto;
+.pd-footer-col h4 {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: #252525;
+  margin: 0 0 14px;
+}
 
-  position: relative;
-
+.pd-footer-links,
+.pd-footer-contact {
+  list-style: none;
   margin: 0;
-
   padding: 0;
-
-  touch-action: pan-x pan-y;
-
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
-.container {
-
-  width: 100%;
-
-  max-width: 1200px;
-
-  margin-left: auto;
-
-  margin-right: auto;
-
+.pd-footer-links a,
+.pd-footer-contact a {
+  color: #6B6760;
+  text-decoration: none;
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  transition: color 0.2s ease;
 }
 
-.product-layout {
-
-  width: 100%;
-
-  min-width: 0;
-
+.pd-footer-links a:hover,
+.pd-footer-contact a:hover {
+  color: #59AD93;
 }
 
-.image-section,
-.details {
-
-  min-width: 0;
-
+.pd-footer-contact i {
+  width: 16px;
+  text-align: center;
+  color: #59AD93;
+  font-size: 15px;
 }
 
-.main-img {
-
-  display: block;
-
-  max-width: 100%;
-
+.pd-footer-bottom {
+  max-width: 1080px;
+  margin: 34px auto 0;
+  padding-top: 18px;
+  border-top: 1px solid #EFEAE1;
+  text-align: center;
 }
+
+.pd-footer-bottom p {
+  margin: 0;
+  font-size: 12.5px;
+  color: #8A857C;
+  letter-spacing: 0.02em;
+}
+
+
+/* =========================================================
+   MOBILE RESPONSIVE
+   ========================================================= */
 
 @media (max-width: 768px) {
-
   .container {
-
-    width: 100%;
-
-    max-width: 100%;
-
     padding-left: 18px;
-
     padding-right: 18px;
-
   }
 
   .product-layout {
-
+    grid-template-columns: 1fr;
+    gap: 22px;
     width: 100%;
-
     margin-left: 0;
-
     margin-right: 0;
-
   }
 
   .image-section {
-
+    flex-direction: column-reverse;
     width: 100%;
-
     max-width: 100%;
+  }
 
-    margin-left: 0;
-
-    margin-right: 0;
-
+  .main-img-stage {
+    width: 100%;
   }
 
   .main-img {
-
     width: 100%;
-
     max-width: 100%;
-
     height: auto;
-
   }
 
   .thumbs {
-
+    flex-direction: row;
+    width: 100%;
     max-width: 100%;
+    max-height: none;
+    overflow-x: auto;
+    padding-bottom: 5px;
+  }
 
+  .thumbs img {
+    width: 70px;
+    height: 70px;
   }
 
   .details {
-
     width: 100%;
-
     max-width: 100%;
-
   }
 
+  .details h2 {
+    font-size: 24px;
+  }
+
+  .details .price {
+    font-size: 24px;
+  }
+
+  .review-photo img {
+    width: 95px;
+    height: 95px;
+  }
+
+  .pd-footer {
+    padding: 36px 20px 22px;
+  }
+
+  .pd-footer-inner {
+    grid-template-columns: 1fr;
+    gap: 26px;
+    text-align: center;
+  }
+
+  .pd-footer-socials {
+    justify-content: center;
+  }
+
+  .pd-footer-links,
+  .pd-footer-contact {
+    align-items: center;
+  }
 }
 
 </style>
 
+<script src="botanical-decor.js" defer></script>
 
 </body>
-
 </html>
