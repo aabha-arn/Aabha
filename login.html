@@ -2,40 +2,305 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Login | Aabha</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 
   <!-- Firebase SDKs -->
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
-</head>
 
+  <style>
+    :root {
+      --primary: #59AD93;
+      --primary-dark: #45927A;
+      --bg: #F7F4ED;
+      --card: #FFFFFF;
+      --text: #252525;
+      --muted: #77736B;
+      --border: #E8E2D8;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 18px;
+    }
+
+    .auth-shell {
+      width: 100%;
+      max-width: 430px;
+    }
+
+    .auth-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 16px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .auth-back:hover {
+      color: var(--primary-dark);
+    }
+
+    .auth-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 36px 30px 30px;
+      box-shadow: 0 12px 34px rgba(37, 37, 37, 0.06);
+    }
+
+    .auth-header {
+      text-align: center;
+      margin-bottom: 26px;
+    }
+
+    .auth-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 36px;
+      font-weight: 600;
+      margin: 0 0 4px;
+      color: var(--text);
+      letter-spacing: 0.5px;
+    }
+
+    .auth-tagline {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .auth-subtitle {
+      margin: 14px 0 0;
+      font-size: 14px;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .field-group {
+      margin-bottom: 16px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 6px;
+    }
+
+    .password-wrap {
+      position: relative;
+    }
+
+    .auth-input {
+      width: 100%;
+      padding: 13px 15px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #FCFBF8;
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .auth-input:focus {
+      border-color: var(--primary);
+      background: #FFFFFF;
+      box-shadow: 0 0 0 3px rgba(89, 173, 147, 0.14);
+    }
+
+    .toggle-pw {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 4px 6px;
+    }
+
+    .toggle-pw:hover {
+      color: var(--text);
+    }
+
+    .auth-msg {
+      display: none;
+      margin: 0 0 14px;
+      padding: 10px 13px;
+      border-radius: 10px;
+      font-size: 13px;
+      line-height: 1.45;
+      background: #FDF2F2;
+      color: #B42318;
+      border: 1px solid #F5D0CE;
+    }
+
+    .auth-btn {
+      width: 100%;
+      padding: 13px 18px;
+      border: none;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .auth-btn:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    .auth-divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 20px 0;
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: 1px;
+    }
+
+    .auth-divider::before,
+    .auth-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .google-btn {
+      width: 100%;
+      padding: 12px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: all 0.2s ease;
+    }
+
+    .google-btn:hover {
+      background: #FAF8F3;
+      border-color: #D5CEC2;
+    }
+
+    .auth-switch {
+      text-align: center;
+      margin: 22px 0 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .auth-switch a {
+      color: var(--primary-dark);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .auth-switch a:hover {
+      text-decoration: underline;
+    }
+
+    .auth-footer {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+  </style>
+</head>
 <body>
 
-<div class="container" style="max-width:400px;margin-top:80px;">
-  <h1 class="brand">Aabha</h1>
-  <p class="tagline">Login to continue</p>
+<div class="auth-shell">
+  <a href="index.html" class="auth-back">← Back to Aabha Shop</a>
 
-  <input id="email" type="email" placeholder="Email"><br><br>
-  <input id="password" type="password" placeholder="Password"><br><br>
+  <div class="auth-card">
+    <div class="auth-header">
+      <h1 class="auth-brand">Aabha</h1>
+      <p class="auth-tagline">Where Tradition Meets Trends.</p>
+      <p class="auth-subtitle">Sign in to view your orders & boutique account</p>
+    </div>
 
-  <button onclick="login()">Login</button>
+    <div id="authMsg" class="auth-msg" role="alert"></div>
 
-  <p style="text-align:center;margin:15px 0;">OR</p>
+    <div class="field-group">
+      <label class="field-label" for="email">Email Address</label>
+      <input id="email" class="auth-input" type="email" placeholder="you@example.com" autocomplete="email">
+    </div>
 
-  <button onclick="googleLogin()" style="background:#db4437;color:white;">
-    Continue with Google
-  </button>
+    <div class="field-group">
+      <label class="field-label" for="password">Password</label>
+      <div class="password-wrap">
+        <input id="password" class="auth-input" type="password" placeholder="Enter your password" autocomplete="current-password" style="padding-right:62px;">
+        <button type="button" class="toggle-pw" onclick="togglePassword()">Show</button>
+      </div>
+    </div>
 
-  <p style="text-align:center;margin-top:20px;">
-    New user?
-    <a href="#" onclick="signup()" style="color:#59AD93;">Create account</a>
-  </p>
+    <button class="auth-btn" onclick="login()">Sign In</button>
+
+    <div class="auth-divider">OR</div>
+
+    <button class="google-btn" onclick="googleLogin()">
+      <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
+        <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+        <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+        <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+        <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+      </svg>
+      Continue with Google
+    </button>
+
+    <p class="auth-switch">
+      New to Aabha?
+      <a href="#" onclick="signup(); return false;">Create account</a>
+    </p>
+  </div>
+
+  <p class="auth-footer">© 2026 Aabha Boutique</p>
 </div>
 
 <script>
-/* 🔥 FIREBASE CONFIG */
+/* FIREBASE CONFIG */
 const firebaseConfig = {
   apiKey: "AIzaSyAskFF6Xn-ZfYSxd5hUZkNG-7BIhAH9Lj4",
   authDomain: "aabha-e46fa.firebaseapp.com",
@@ -50,68 +315,102 @@ firebase.initializeApp(firebaseConfig);
 const auth = firebase.auth();
 const db = firebase.firestore();
 
-/* 🔐 CUSTOMER LOGIN */
+const email = document.getElementById("email");
+const password = document.getElementById("password");
+const authMsg = document.getElementById("authMsg");
+
+function showAuthError(msg) {
+  authMsg.textContent = msg;
+  authMsg.style.display = "block";
+}
+
+function clearAuthError() {
+  authMsg.textContent = "";
+  authMsg.style.display = "none";
+}
+
+function togglePassword() {
+  const btn = document.querySelector(".toggle-pw");
+  if (password.type === "password") {
+    password.type = "text";
+    btn.textContent = "Hide";
+  } else {
+    password.type = "password";
+    btn.textContent = "Show";
+  }
+}
+
+[email, password].forEach(el => {
+  el.addEventListener("keydown", e => {
+    if (e.key === "Enter") login();
+  });
+});
+
+/* CUSTOMER LOGIN */
 function login() {
-  if (!email.value || !password.value) {
-    alert("Please enter email and password");
+  clearAuthError();
+  if (!email.value.trim() || !password.value) {
+    showAuthError("Please enter your email and password.");
     return;
   }
 
-  auth.signInWithEmailAndPassword(email.value, password.value)
+  auth.signInWithEmailAndPassword(email.value.trim(), password.value)
     .then(async (cred) => {
       const user = cred.user;
 
-      // 🚫 BLOCK ADMINS FROM CUSTOMER SITE
+      // BLOCK ADMINS FROM CUSTOMER SITE
       const adminDoc = await db.collection("admin").doc(user.uid).get();
 
       if (adminDoc.exists) {
-        alert("Admins must login from Admin Login page.");
+        showAuthError("Admins must login from the Admin Login page.");
         await auth.signOut();
         return;
       }
 
-      // ✅ CUSTOMER ALLOWED
+      // CUSTOMER ALLOWED
       window.location.href = "index.html";
     })
-    .catch(err => alert(err.message));
+    .catch(err => showAuthError(err.message));
 }
 
-/* 🆕 SIGNUP */
+/* SIGNUP */
 function signup() {
-  if (!email.value || !password.value) {
-    alert("Please enter email and password");
+  clearAuthError();
+  if (!email.value.trim() || !password.value) {
+    showAuthError("Enter an email and password above, then click Create account.");
     return;
   }
 
-  auth.createUserWithEmailAndPassword(email.value, password.value)
+  auth.createUserWithEmailAndPassword(email.value.trim(), password.value)
     .then(() => {
       window.location.href = "profile.html";
     })
-    .catch(err => alert(err.message));
+    .catch(err => showAuthError(err.message));
 }
 
-/* 🔵 GOOGLE LOGIN */
+/* GOOGLE LOGIN */
 function googleLogin() {
+  clearAuthError();
   const provider = new firebase.auth.GoogleAuthProvider();
 
   auth.signInWithPopup(provider)
     .then(async (cred) => {
       const user = cred.user;
 
-      // 🚫 BLOCK ADMINS
+      // BLOCK ADMINS
       const adminDoc = await db.collection("admin").doc(user.uid).get();
 
       if (adminDoc.exists) {
-        alert("Admins must login from Admin Login page.");
+        showAuthError("Admins must login from the Admin Login page.");
         await auth.signOut();
         return;
       }
 
       window.location.href = "index.html";
     })
-    .catch(err => alert(err.message));
+    .catch(err => showAuthError(err.message));
 }
 </script>
-
+<script src="botanical-decor.js" defer></script>
 </body>
 </html>
